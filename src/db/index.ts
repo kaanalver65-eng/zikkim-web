@@ -2,6 +2,7 @@ import 'server-only';
 import { drizzle as drizzlePglite, type PgliteDatabase } from 'drizzle-orm/pglite';
 import { drizzle as drizzlePg } from 'drizzle-orm/postgres-js';
 import * as schema from './schema';
+import { resolveDatabaseUrl } from '@/lib/db-url';
 
 /**
  * DATABASE_URL tanımlıysa gerçek PostgreSQL (Supabase, Neon, RDS...) kullanılır.
@@ -13,7 +14,7 @@ type DB = PgliteDatabase<typeof schema>;
 const g = globalThis as unknown as { __zkdb?: DB };
 
 function create(): DB {
-  const url = process.env.DATABASE_URL;
+  const url = resolveDatabaseUrl();
   if (url && url.startsWith('postgres')) {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const postgres = require('postgres');
