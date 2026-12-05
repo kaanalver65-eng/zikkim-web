@@ -28,8 +28,18 @@ export async function saveUpload(file: File): Promise<string> {
   // Vercel'de Blob deposu bağlıysa (BLOB_READ_WRITE_TOKEN otomatik gelir) dosyalar oraya yazılır.
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     const { put } = await import('@vercel/blob');
-    const r = await put(`uploads/${name}`, buf, { access: 'public', contentType: file.type });
-    return r.url;
+    const pathname = `uploads/${name}`;
+    // Blob deposu "Public" ise doğrudan CDN adresi, "Private" ise /media/b/... üzerinden sunulur.
+    if (process.env.BLOB_ACCESS !== 'private') {
+      try {
+        const r = await put(pathname, buf, { access: 'public', contentType: file.type });
+        return r.url;
+      } catch (e) {
+        if (!/private|access/i.test((e as Error).message)) throw e;
+      }
+    }
+    await put(pathname, buf, { access: 'private', contentType: file.type });
+    return `/media/b/${pathname}`;
   }
   if (process.env.VERCEL) throw new Error('Vercel\'de görsel yüklemek için Storage > Blob deposu bağlanmalı.');
   await fs.mkdir(UPLOAD_DIR, { recursive: true });
