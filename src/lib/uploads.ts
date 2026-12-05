@@ -25,8 +25,8 @@ export async function saveUpload(file: File): Promise<string> {
     if (/<script|on\w+\s*=|javascript:|<foreignObject/i.test(txt)) throw new Error('SVG dosyası güvenli değil (script/olay içeriyor).');
   }
   const name = `${Date.now().toString(36)}-${crypto.randomBytes(6).toString('hex')}.${ext}`;
-  // Vercel'de Blob deposu bağlıysa (BLOB_READ_WRITE_TOKEN otomatik gelir) dosyalar oraya yazılır.
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
+  // Vercel Blob bağlıysa (BLOB_READ_WRITE_TOKEN ya da OIDC ile BLOB_STORE_ID otomatik gelir) dosyalar oraya yazılır.
+  if (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID) {
     const { put } = await import('@vercel/blob');
     const pathname = `uploads/${name}`;
     // Blob deposu "Public" ise doğrudan CDN adresi, "Private" ise /media/b/... üzerinden sunulur.
