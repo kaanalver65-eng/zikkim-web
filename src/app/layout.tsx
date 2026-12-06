@@ -20,11 +20,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: '#0A0A0A', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#0B0D0F', width: 'device-width', initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const s = await getSettings();
-  const vars = `:root{--zk-black:${hexToTriplet(s.brand.black)};--zk-bone:${hexToTriplet(s.brand.bone)};--zk-red:${hexToTriplet(s.brand.red)};--zk-coal:${hexToTriplet(s.brand.coal)};--zk-white:${hexToTriplet(s.brand.white)};}`;
+  const vars = `:root{${Object.entries(s.brand).map(([k, v]) => `--zk-${k}:${hexToTriplet(v)};`).join('')}}`;
   const sameAs = Object.values(s.social).filter(Boolean);
   const org = {
     '@context': 'https://schema.org', '@type': 'Organization', name: s.general.siteName,

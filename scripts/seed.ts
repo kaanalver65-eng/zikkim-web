@@ -56,7 +56,7 @@ async function main() {
       slug: 'ilk-zikkim', name: 'İLK ZIKKIM', kind: 'beverage', status: 'showcase', isPrototype: true,
       tagline: 'İlk üretim. İlk hikâye.',
       description: 'ZIKKIM\'ın ilk ürünü. Kategorisi, içeriği ve fiyatı lansmanda açıklanacak. Gördüğünüz kutu prototip ambalajdır; nihai tasarım değişebilir.',
-      volume: null, price: null, images: [], accent: '#A50E19', sort: 0,
+      volume: '500 ml', price: null, images: [], accent: '#204B91', sort: 0,
     }).returning();
 
     // Demo ürünler: GİZLİ. Yalnızca test için, yönetim panelinden "active" yapılabilir.
@@ -87,7 +87,15 @@ async function main() {
       subtitle: 'Dünyanın yeterince sıkıcı olduğunu düşünüyoruz.',
       primaryLabel: "ZIKKIM'I KEŞFET", primaryHref: '/icecekler',
       secondaryLabel: "İLK ZIKKIM'A KATIL", secondaryHref: '/#ilk-22000',
-      mediaType: 'image', mediaUrl: '/media-static/hero-cans.jpg', sort: 0, active: true,
+      mediaType: 'image', mediaUrl: '/media-static/hero/zk-hero-01-desktop.jpg', mobileMediaUrl: '/media-static/hero/zk-hero-01-mobile.jpg', sort: 0, active: true,
+    });
+    await db.insert(s.heroSlides).values({
+      eyebrow: 'PROTOTİP · İLK ÜRETİM PLANLANIYOR',
+      title: 'ADIMIZ KÖTÜ. | NİYETİMİZ İYİ.',
+      subtitle: 'Yıllarca bedavaya söylediniz. Biz kutusunu yapıyoruz.',
+      primaryLabel: "İLK ZIKKIM'A KATIL", primaryHref: '/#ilk-22000',
+      secondaryLabel: 'MANİFESTO', secondaryHref: '/manifesto',
+      mediaType: 'image', mediaUrl: '/media-static/hero/zk-hero-02-desktop.jpg', mobileMediaUrl: '/media-static/hero/zk-hero-02-mobile.jpg', sort: 1, active: true,
     });
 
     await db.insert(s.legalPages).values(legal.map((l) => ({ slug: l.slug, title: l.title, content: LEGAL_NOTE + l.body, isDraft: true })));

@@ -16,12 +16,12 @@ export default async function Page() {
       <section className="container-x pb-28">
         {groups.map((g) => (
           <div key={g} className="mb-14">
-            <p className="label mb-4 text-blood">{g}</p>
+            <p className="label mb-4 text-accent">{g}</p>
             <div className="border-t border-bone/15">
               {faqs.filter((f) => f.group === g).map((f) => (
                 <details key={f.id} className="group border-b border-bone/15">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-2xl uppercase md:text-3xl [&::-webkit-details-marker]:hidden">
-                    {f.question}<span className="text-3xl text-blood transition-transform group-open:rotate-45">+</span>
+                    {f.question}<span className="text-3xl text-accent transition-transform group-open:rotate-45">+</span>
                   </summary>
                   <p className="max-w-3xl pb-8 text-lg opacity-75">{f.answer}</p>
                 </details>

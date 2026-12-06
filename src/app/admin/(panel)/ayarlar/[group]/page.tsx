@@ -24,10 +24,10 @@ export default async function Page({ params }: { params: Promise<{ group: string
         <div className="grid max-w-4xl gap-6 md:grid-cols-2">
           {([['prelaunch', 'PRE-LAUNCH MODE', ['Ürün keşfi ve satışa kapalı vitrin', 'Gizemli lansman kampanyası', 'E-posta kaydı ve ön talep toplama', 'Sepet ve ödeme kapalı']],
             ['live', 'LIVE STORE MODE', ['"Satışta" durumundaki ürünler satılır', 'Sepet, ödeme, kargo, sipariş takibi açık', 'Üyelik avantajları ve kuponlar aktif', 'Ödeme sağlayıcısı: ' + (process.env.PAYMENT_PROVIDER || 'test')]]] as const).map(([k, t, items]) => (
-            <Card key={k} className={s.mode === k ? 'border-blood' : ''}>
+            <Card key={k} className={s.mode === k ? 'border-accent' : ''}>
               <p className="display text-3xl">{t}</p>
               <ul className="mt-4 space-y-1 text-[13px] text-bone/70">{items.map((i) => <li key={i}>— {i}</li>)}</ul>
-              {s.mode === k ? <p className="label mt-6 text-blood">ŞU AN AKTİF</p> : (
+              {s.mode === k ? <p className="label mt-6 text-accent">ŞU AN AKTİF</p> : (
                 <form action={setMode} className="mt-6"><input type="hidden" name="mode" value={k} /><button className={abtnPrimary}>{k === 'live' ? 'Mağazayı aç' : "Pre-launch'a dön"}</button></form>
               )}
             </Card>

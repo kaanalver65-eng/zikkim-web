@@ -22,7 +22,7 @@ export default async function Page({ params, searchParams }: P) {
   }
   return (
     <section className="container-x max-w-2xl py-20">
-      <p className="label text-blood">TEST ÖDEME SAĞLAYICISI · GERÇEK PARA ÇEKİLMEZ</p>
+      <p className="label text-accent">TEST ÖDEME SAĞLAYICISI · GERÇEK PARA ÇEKİLMEZ</p>
       <h1 className="display mt-4 text-6xl">ÖDEME SİMÜLASYONU</h1>
       <p className="mt-4 opacity-70">Canlı ortamda bu adımda ödeme kuruluşunun güvenli sayfası açılır. Burada sonucu siz seçiyorsunuz.</p>
       <dl className="mt-8 border-2 border-bone p-5 font-mono text-sm">

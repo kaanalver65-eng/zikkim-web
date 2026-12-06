@@ -12,20 +12,21 @@ export function TvBrowser({ videos, initial }: { videos: VideoItem[]; initial?: 
   return (
     <>
       <div className="no-scrollbar mb-10 flex gap-2 overflow-x-auto">
-        <button onClick={() => setCat(null)} className={`label shrink-0 border px-4 py-2.5 ${!cat ? 'border-blood bg-blood text-paper' : 'border-bone/25'}`}>Tümü</button>
-        {Object.entries(VIDEO_CATEGORIES).map(([k, l]) => <button key={k} onClick={() => setCat(k)} className={`label shrink-0 border px-4 py-2.5 ${cat === k ? 'border-blood bg-blood text-paper' : 'border-bone/25'}`}>{l}</button>)}
+        <button onClick={() => setCat(null)} className={`label shrink-0 border px-4 py-2.5 ${!cat ? 'border-bone bg-bone text-ink' : 'border-bone/25 hover:border-bone'}`}>Tümü</button>
+        {Object.entries(VIDEO_CATEGORIES).map(([k, l]) => <button key={k} onClick={() => setCat(k)} className={`label shrink-0 border px-4 py-2.5 ${cat === k ? 'border-bone bg-bone text-ink' : 'border-bone/25 hover:border-bone'}`}>{l}</button>)}
       </div>
       {list.length === 0 ? <p className="display py-20 text-center text-4xl text-bone/40 md:text-6xl">BU KATEGORİDE HENÜZ YAYIN YOK.</p> : (
         <div className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((v) => (
             <button key={v.id} onClick={() => setPlaying(v)} className="group text-left">
-              <div className="relative aspect-video overflow-hidden bg-coal">
+              <div className="frame-metal relative aspect-video overflow-hidden bg-coal">
+                <span className="label absolute left-3 top-3 z-10 bg-ink/80 px-2 py-1">BÖLÜM {String(videos.length - videos.indexOf(v)).padStart(2, '0')}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {(v.thumbnail || v.youtubeId) && <img src={v.thumbnail || `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />}
-                <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center bg-blood transition-transform group-hover:scale-110"><IconPlay /></span></span>
+                <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full border border-bone/60 bg-ink/50 backdrop-blur-sm transition-transform group-hover:scale-110"><IconPlay /></span></span>
                 {v.duration && <span className="label absolute bottom-2 right-2 bg-ink px-1.5 py-0.5">{v.duration}</span>}
               </div>
-              <p className="label mt-4 text-bone/50">{VIDEO_CATEGORIES[v.category] ?? v.category}</p>
+              <p className="label mt-4 text-silver">{VIDEO_CATEGORIES[v.category] ?? v.category}</p>
               <p className="mt-1 font-display text-2xl uppercase">{v.title}</p>
             </button>
           ))}

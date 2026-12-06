@@ -19,7 +19,7 @@ export const CEMIYET_PERKS: { t: string; d: string; active: boolean }[] = [
   { t: 'Erken erişim listesi', d: 'Sınırlı ürünlerde haber önce üyelere gider.', active: true },
   { t: 'Kampanya bildirimleri', d: 'İzin verdiysen, sadece önemli olanlar.', active: true },
   { t: 'Özel ürünler', d: 'Sadece üyelere açılacak ürünler.', active: false },
-  { t: 'Sınırlı koleksiyonlar', d: 'Tekrar basılmayan seriler.', active: false },
+  { t: 'Özel seriler', d: 'Adetleri üretim planıyla birlikte açıklanan seriler.', active: false },
   { t: 'Etkinlik davetleri', d: 'Lansman, tadım ve garip toplantılar.', active: false },
   { t: 'Sadakat sistemi', d: 'İçtikçe kazandığın bir şeyler.', active: false },
   { t: 'Dijital üyelik kartı', d: 'Cüzdanına eklenebilen kart.', active: false },

@@ -6,14 +6,14 @@ import { PageIntro, EmptyState } from '@/components/ui/page-intro';
 import { ProductCard } from '@/components/shop/product-card';
 import { CategoryChips } from '@/components/shop/category-chips';
 
-export const metadata: Metadata = { title: 'ZIKKIM Dükkanı', description: 'ZIKKIM giyim, aksesuar ve sınırlı koleksiyonlar.', alternates: { canonical: '/dukkan' } };
+export const metadata: Metadata = { title: 'ZIKKIM Dükkanı', description: 'ZIKKIM giyim, aksesuar ve koleksiyonlar.', alternates: { canonical: '/dukkan' } };
 
 export default async function Page() {
   const s = await getSettings();
   const [products, cats, cols] = await Promise.all([listProducts({ mode: s.mode, kind: 'merch' }), listCategories('merch'), listCategories('collection')]);
   return (
     <>
-      <PageIntro tag="ZIKKIM DÜKKANI" lines={['MERCH DEĞİL.', 'ÜNİFORMA.']} intro="Az üretilir. Tekrar basılmaz. Sonra konuşulur." />
+      <PageIntro tag="ZIKKIM DÜKKANI" lines={['MERCH DEĞİL.', 'ÜNİFORMA.']} intro="Bağımsız bir sokak markasının ilk koleksiyonu. Ürünler, adetler ve fiyatlar üretim planı kesinleşince açıklanır." />
       <section className="container-x pb-20">
         <CategoryChips cats={cats} active={null} base="/dukkan" allLabel="Hepsi" />
         {products.length ? (
@@ -29,7 +29,7 @@ export default async function Page() {
         {cols.length ? (
           <div className="grid gap-px bg-bone/10 md:grid-cols-2">
             {cols.map((c) => (
-              <Link key={c.id} href={`/dukkan/koleksiyon/${c.slug}`} className="group flex aspect-[16/9] flex-col justify-end bg-coal p-8 transition-colors hover:bg-blood">
+              <Link key={c.id} href={`/dukkan/koleksiyon/${c.slug}`} className="frame-metal group flex aspect-[16/9] flex-col justify-end bg-coal p-8 transition-colors hover:bg-cobalt">
                 <p className="display text-6xl">{c.name}</p>{c.description && <p className="mt-2 text-bone/70">{c.description}</p>}
               </Link>
             ))}

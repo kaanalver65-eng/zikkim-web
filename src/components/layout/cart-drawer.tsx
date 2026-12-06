@@ -44,7 +44,7 @@ export function CartDrawer() {
                 {shipping.freeOver > 0 && (
                   <div className="border-b border-ink/15 px-6 py-4">
                     <p className="label">{left > 0 ? <>Ücretsiz kargoya <b>{money(left)}</b> kaldı</> : 'Kargo bizden.'}</p>
-                    <div className="mt-2 h-1 bg-ink/10"><motion.div className="h-full bg-blood" initial={false} animate={{ width: `${Math.min(100, (sub / shipping.freeOver) * 100)}%` }} /></div>
+                    <div className="mt-2 h-1 bg-ink/10"><motion.div className="h-full bg-nazar" initial={false} animate={{ width: `${Math.min(100, (sub / shipping.freeOver) * 100)}%` }} /></div>
                   </div>
                 )}
                 <ul className="flex-1 divide-y divide-ink/15 overflow-y-auto px-6">
@@ -55,7 +55,7 @@ export function CartDrawer() {
                           {l.image ? (/* eslint-disable-next-line @next/next/no-img-element */ <img src={l.image} alt="" className="h-full w-full object-cover" />) : <Can accent={l.accent} className="w-9" label={null} />}
                         </div>
                         <div className="flex flex-1 flex-col">
-                          <Link href={`/urun/${l.slug}`} onClick={() => setOpen(false)} className="font-display text-xl uppercase leading-tight hover:text-blood">{l.name}</Link>
+                          <Link href={`/urun/${l.slug}`} onClick={() => setOpen(false)} className="font-display text-xl uppercase leading-tight hover:text-accent">{l.name}</Link>
                           <p className="label mt-1 text-ink/60">{l.variantName}</p>
                           <div className="mt-auto flex items-center justify-between">
                             <div className="flex items-center border border-ink/30">
@@ -65,7 +65,7 @@ export function CartDrawer() {
                             </div>
                             <div className="text-right">
                               <p className="font-mono text-sm">{money(l.unitPrice * l.qty)}</p>
-                              <button onClick={() => remove(l.variantId)} className="label text-ink/50 underline hover:text-blood">Kaldır</button>
+                              <button onClick={() => remove(l.variantId)} className="label text-ink/50 underline hover:text-accent">Kaldır</button>
                             </div>
                           </div>
                         </div>

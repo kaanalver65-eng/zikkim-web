@@ -53,14 +53,14 @@ export function SettingsForm({ group, s }: { group: string; s: SiteSettings }) {
         <T label="Telefon" name="phone" v={s.general.phone} /><T label="Adres" name="address" v={s.general.address} area rows={2} />
       </>;
       case 'renkler': return <>
-        {([['black', 'Ana siyah'], ['bone', 'Kırık beyaz'], ['red', 'Koyu kırmızı'], ['coal', 'Antrasit'], ['white', 'Beyaz']] as const).map(([k, l]) => (
+        {([['black', 'Obsidian Black — ana zemin'], ['coal', 'Charcoal — ikincil zemin'], ['bone', 'Bone Ivory — başlık ve birincil CTA'], ['silver', 'Antique Silver — yardımcı metin'], ['red', 'Nazar Blue — vurgu rengi'], ['cobalt', 'Deep Cobalt — koyu vurgu zemini'], ['white', 'Paper — vurgu üstü metin']] as const).map(([k, l]) => (
           <label key={k} className="flex items-center gap-3"><input type="color" defaultValue={s.brand[k]} onChange={(e) => { (e.currentTarget.nextElementSibling as HTMLInputElement).value = e.target.value; }} className="h-10 w-12 border border-white/15 bg-transparent" />
             <input name={k} defaultValue={s.brand[k]} className="field-box w-32 font-mono" /><span>{l}</span></label>
         ))}
       </>;
       case 'logo': return <>
-        {s.logo.isPlaceholder && <p className="border border-blood p-3 text-[13px]">Şu an <b>geçici yer tutucu</b> logo kullanılıyor (Anton yazı tipinden üretilmiş). Gerçek ZIKKIM logosunu buradan yükleyin.</p>}
-        <div className="flex items-center gap-6 bg-ink p-6"><span className="block h-12 w-40 bg-bone" style={{ WebkitMask: `url("${s.logo.url}") center/contain no-repeat`, mask: `url("${s.logo.url}") center/contain no-repeat` }} /><span className="block h-12 w-40 bg-blood" style={{ WebkitMask: `url("${s.logo.url}") center/contain no-repeat`, mask: `url("${s.logo.url}") center/contain no-repeat` }} /></div>
+        {s.logo.isPlaceholder && <p className="border border-accent p-3 text-[13px]">Şu an <b>geçici yer tutucu</b> logo kullanılıyor (Grenze Gotisch gotik yazı tipinden üretilmiş). Gerçek ZIKKIM logosunu buradan yükleyin.</p>}
+        <div className="flex items-center gap-6 bg-ink p-6"><span className="block h-12 w-40 bg-bone" style={{ WebkitMask: `url("${s.logo.url}") center/contain no-repeat`, mask: `url("${s.logo.url}") center/contain no-repeat` }} /><span className="block h-12 w-40 bg-nazar" style={{ WebkitMask: `url("${s.logo.url}") center/contain no-repeat`, mask: `url("${s.logo.url}") center/contain no-repeat` }} /></div>
         <ImageInput name="logoUrl" value={s.logo.url} label="Logo dosyası (SVG önerilir)" />
         <T label="Logo alternatif metni" name="alt" v={s.logo.alt} />
         <ImageInput name="faviconUrl" value={s.favicon.url} label="Favicon (SVG / PNG / ICO)" />

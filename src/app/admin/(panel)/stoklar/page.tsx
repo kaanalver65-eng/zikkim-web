@@ -16,9 +16,9 @@ export default async function Page() {
           <thead className="bg-white/5"><tr className="label text-[10px] text-bone/50"><th className="px-3 py-2.5">Ürün</th><th>Seçenek</th><th>SKU</th><th>Fiyat</th><th>Stok</th></tr></thead>
           <tbody>{rows.map(({ v, p }) => (
             <tr key={v.id} className="border-t border-white/10">
-              <td className="px-3 py-2"><Link href={`/admin/r/urunler/${p.id}`} className="underline">{p.name}</Link>{p.isDemo && <span className="ml-2 bg-blood px-1 text-[10px]">DEMO</span>}</td>
+              <td className="px-3 py-2"><Link href={`/admin/r/urunler/${p.id}`} className="underline">{p.name}</Link>{p.isDemo && <span className="ml-2 bg-nazar px-1 text-[10px]">DEMO</span>}</td>
               <td>{v.name}</td><td className="font-mono text-bone/60">{v.sku ?? '—'}</td><td className="font-mono">{money(v.price)}</td>
-              <td><form action={updateStock} className="flex gap-2 py-1"><input type="hidden" name="id" value={v.id} /><input name="stock" defaultValue={v.stock} inputMode="numeric" className={`field-box w-24 font-mono ${v.stock <= 10 ? 'text-blood' : ''}`} /><button className={abtn}>Kaydet</button></form></td>
+              <td><form action={updateStock} className="flex gap-2 py-1"><input type="hidden" name="id" value={v.id} /><input name="stock" defaultValue={v.stock} inputMode="numeric" className={`field-box w-24 font-mono ${v.stock <= 10 ? 'text-accent' : ''}`} /><button className={abtn}>Kaydet</button></form></td>
             </tr>
           ))}</tbody>
         </table></div>

@@ -29,9 +29,9 @@ export function RegisterForm({ next, cemiyet }: { next?: string; cemiyet?: boole
       <div className="space-y-3 text-[13px]">
         <label className="flex gap-3"><input type="checkbox" name="cemiyet" className="check" defaultChecked={cemiyet} /><span>ZIKKIM Cemiyeti&apos;ne de katıl (ücretsiz, <Link href="/yasal/uyelik-kosullari" target="_blank" className="underline">koşullar</Link>).</span></label>
         <label className="flex gap-3"><input type="checkbox" name="terms" className="check" required /><span><Link href="/yasal/kullanim-kosullari" target="_blank" className="underline">Kullanım koşullarını</Link> kabul ediyorum. *</span></label>
-        {e?.terms && <p className="text-xs text-blood">{e.terms}</p>}
+        {e?.terms && <p className="text-xs text-error">{e.terms}</p>}
         <label className="flex gap-3"><input type="checkbox" name="kvkk" className="check" required /><span><Link href="/yasal/kvkk-aydinlatma-metni" target="_blank" className="underline">KVKK Aydınlatma Metni</Link>&apos;ni okudum. *</span></label>
-        {e?.kvkk && <p className="text-xs text-blood">{e.kvkk}</p>}
+        {e?.kvkk && <p className="text-xs text-error">{e.kvkk}</p>}
         <label className="flex gap-3"><input type="checkbox" name="marketing" className="check" /><span>Kampanya e-postaları için <Link href="/yasal/acik-riza-metni" target="_blank" className="underline">açık rıza</Link> veriyorum. (İsteğe bağlı)</span></label>
       </div>
       <Submit className="btn btn-red w-full">HESAP OLUŞTUR</Submit>

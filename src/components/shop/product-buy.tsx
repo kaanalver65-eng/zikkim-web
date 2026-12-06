@@ -30,7 +30,7 @@ export function ProductBuy({ product, variants, purchasable, mode }: {
             {variants.map((x) => (
               <button key={x.id} type="button" onClick={() => { setVid(x.id); setQty(1); }} disabled={purchasable && x.stock <= 0}
                 aria-pressed={vid === x.id}
-                className={`relative border-2 px-3 py-4 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${vid === x.id ? 'border-blood bg-blood text-paper' : 'border-bone/25 hover:border-bone'}`}>
+                className={`relative border-2 px-3 py-4 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${vid === x.id ? 'border-nazar bg-nazar text-paper' : 'border-bone/25 hover:border-bone'}`}>
                 <span className="block font-display text-xl uppercase">{x.name}</span>
                 <span className="mt-1 block font-mono text-[11px] opacity-80">{money(x.price)}</span>
                 {purchasable && x.stock <= 0 && <span className="label absolute -top-2 right-1 bg-ink px-1 text-[9px]">TÜKENDİ</span>}
@@ -53,10 +53,10 @@ export function ProductBuy({ product, variants, purchasable, mode }: {
               <span>{v.stock > 0 ? 'SEPETE EKLE' : 'TÜKENDİ'}</span>
             </motion.button>
           </div>
-          {v.stock > 0 && v.stock <= 10 && <p className="label mt-3 text-blood">SON {v.stock} ADET</p>}
+          {v.stock > 0 && v.stock <= 10 && <p className="label mt-3 text-accent">SON {v.stock} ADET</p>}
         </>
       ) : (
-        <div className="mt-8 border-l-4 border-blood bg-bone/5 p-5">
+        <div className="mt-8 border-l-4 border-accent bg-bone/5 p-5">
           <p className="font-display text-2xl uppercase">{mode === 'live' ? 'Bu ürün şu an satışta değil.' : 'Satış henüz açılmadı.'}</p>
           <p className="mt-2 text-sm opacity-70">Ön talep bırak; satış açıldığında ilk haber alanlardan ol. Ödeme alınmaz.</p>
           <Link href="/#ilk-22000" className="btn btn-light mt-5"><span>ÖN TALEP BIRAK</span></Link>

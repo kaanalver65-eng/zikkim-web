@@ -41,10 +41,10 @@ export default async function Page({ params, searchParams }: P) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      {preview && <div className="bg-blood py-2 text-center label text-paper">YÖNETİCİ ÖNİZLEMESİ · {p.isDemo ? 'DEMO ÜRÜN · ' : ''}DURUM: {p.status}</div>}
+      {preview && <div className="bg-nazar py-2 text-center label text-paper">YÖNETİCİ ÖNİZLEMESİ · {p.isDemo ? 'DEMO ÜRÜN · ' : ''}DURUM: {p.status}</div>}
       <section className="container-x grid gap-10 pb-24 pt-8 lg:grid-cols-12 lg:gap-16 lg:pt-12">
-        <nav className="label col-span-full opacity-50" aria-label="Sayfa yolu">
-          <Link href="/" className="hover:text-blood">Ana sayfa</Link> / <Link href={p.kind === 'beverage' ? '/icecekler' : '/dukkan'} className="hover:text-blood">{p.kind === 'beverage' ? 'İçecekler' : 'Dükkan'}</Link> / {p.name}
+        <nav className="label col-span-full opacity-75" aria-label="Sayfa yolu">
+          <Link href="/" className="hover:text-accent">Ana sayfa</Link> / <Link href={p.kind === 'beverage' ? '/icecekler' : '/dukkan'} className="hover:text-accent">{p.kind === 'beverage' ? 'İçecekler' : 'Dükkan'}</Link> / {p.name}
         </nav>
         <div className="lg:col-span-7"><ProductVisual images={p.images} accent={p.accent} name={p.name} kind={p.kind} isPrototype={p.isPrototype} /></div>
         <div className="lg:col-span-5 lg:pt-6">

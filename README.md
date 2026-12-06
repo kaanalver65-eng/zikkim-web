@@ -4,6 +4,8 @@
 
 ZIKKIM'ın resmi web sitesi. İçinde vitrin, e-ticaret altyapısı, ZIKKIM Cemiyeti üyeliği, ZIKKIM TV, satış noktası bulucu, distribütör başvuruları ve yönetim paneli var. Panelde ayrıca **PRE-LAUNCH / LIVE STORE** mod geçişi bulunuyor.
 
+> **Görsel kimlik V2.0:** renk, font, logo ve bileşen kuralları → [`BRAND_DESIGN_SYSTEM.md`](./BRAND_DESIGN_SYSTEM.md) · merkezi token dosyası `src/lib/theme.ts` · eksik görseller → [`GORSEL_IHTIYAC_LISTESI.md`](./GORSEL_IHTIYAC_LISTESI.md)
+
 ---
 
 ## 1. Teknoloji
@@ -16,7 +18,7 @@ ZIKKIM'ın resmi web sitesi. İçinde vitrin, e-ticaret altyapısı, ZIKKIM Cemi
 | Veritabanı | **PostgreSQL** + **Drizzle ORM** | Supabase / Neon / RDS ile birebir uyumlu |
 | Yerel DB | **PGlite** (gömülü PostgreSQL) | Hiçbir servis kurmadan `npm run dev` ile açılır; şema canlıdakiyle aynı |
 | Kimlik | bcrypt + imzalı JWT çerezi (httpOnly) | Harici servise bağımlı değil |
-| Yazı tipleri | Anton, Archivo, JetBrains Mono (`@fontsource`, kendi sunucundan) | Google Fonts'a istek yok, KVKK açısından temiz, Türkçe karakter desteği tam |
+| Yazı tipleri | Oswald, Barlow Condensed, Space Grotesk, IBM Plex Mono, Grenze Gotisch (`@fontsource`, kendi sunucundan — ayrıntı BRAND_DESIGN_SYSTEM.md) | Google Fonts'a istek yok, KVKK açısından temiz, Türkçe karakter desteği tam |
 
 > **Prisma yerine neden Drizzle?** Prisma'nın motor dosyaları ayrı bir sunucudan indiriliyor. Drizzle saf TypeScript olduğu için yerelde PGlite, canlıda gerçek PostgreSQL ile aynı kodla çalışıyor.
 
@@ -119,11 +121,11 @@ Gerçek lansmandan önce demo ürünleri sil.
 Logo tek bir yerden gelir: Panel → **Logo ve favicon**. Header, footer, mobil menü, yükleme ekranı, prototip kutu görselleri, üyelik kartı ve sipariş ekranları bu dosyayı kullanır.
 
 - Tek renkli SVG önerilir. Logo CSS maskesiyle çizilir: oranları korunur, rengi zemine göre ayarlanır.
-- **Şu an geçici bir yer tutucu logo kullanılıyor** (`public/brand/zikkim-logo.svg`, Anton yazı tipinden üretildi). Gerçek logo dosyası bu projeye ulaşmadı. Panelden yükle, bütün site kendiliğinden güncellenir.
+- **Şu an geçici bir yer tutucu logo kullanılıyor** (`public/brand/zikkim-logo.svg`, Grenze Gotisch gotik yazı tipinden üretildi — V2). Gerçek logo dosyası bu projeye ulaşmadı. Panelden yükle, bütün site kendiliğinden güncellenir.
 
 ### Marka renkleri
 
-Panel → **Marka renkleri**. Değerler `--zk-black`, `--zk-bone`, `--zk-red`, `--zk-coal`, `--zk-white` CSS değişkenleri olarak basılır. Tailwind'deki `ink / bone / blood / coal / paper` sınıfları bu değişkenlere bağlıdır.
+Panel → **Marka renkleri**. Değerler X
 
 ### Dosya yükleme
 

@@ -2,6 +2,8 @@
 // değerler veritabanındaki `settings` tablosunda saklanır ve bunların üzerine yazılır.
 // Bu dosya hem sunucu hem istemci tarafından içe aktarılabilir.
 
+import { BRAND_COLORS, type BrandColors } from './theme';
+
 export type SiteMode = 'prelaunch' | 'live';
 
 export type HomeSectionId =
@@ -23,7 +25,7 @@ export const HOME_SECTION_LABELS: Record<HomeSectionId, string> = {
 
 export type SiteSettings = {
   mode: SiteMode;
-  brand: { black: string; bone: string; red: string; coal: string; white: string };
+  brand: BrandColors;
   logo: { url: string; alt: string; isPlaceholder: boolean };
   favicon: { url: string };
   general: {
@@ -55,7 +57,7 @@ export type SiteSettings = {
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   mode: 'prelaunch',
-  brand: { black: '#0A0A0A', bone: '#F2EFE8', red: '#A50E19', coal: '#202020', white: '#FFFFFF' },
+  brand: { ...BRAND_COLORS },
   logo: { url: '/brand/zikkim-logo.svg', alt: 'ZIKKIM', isPlaceholder: true },
   favicon: { url: '/brand/favicon.svg' },
   general: {
@@ -71,6 +73,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     'BİR GÜN HEPİMİZ ZIKKIM İÇECEĞİZ.',
     'NORMAL OLMAK SUSATIR.',
     'İLK ZIKKIM ÇOK YAKINDA.',
+    'HENÜZ SATIŞ YOK. ÖN TALEP AÇIK.',
   ],
   social: { instagram: '', tiktok: '', youtube: '', x: '' },
   seo: {
@@ -100,7 +103,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     manifesto: [
       'Bu memlekette herkes birine en az bir kere "zıkkım iç" dedi. Biz de oturup düşündük: Bu kadar talep varken neden kimse üretmiyor?',
       'İçecek reklamları yıllardır aynı. Yeşil çayırda koşan aile. Ağır çekim su damlası. Mutluluktan ağlayan bir buz küpü. Biz bunları izlerken susadık. Ama içmeye değil, değişmeye.',
-      'ZIKKIM bir isyan değil. Sadece sıradanlığa karşı gazlı bir direniş. Adımız kötü, niyetimiz iyi. Kutumuz ağır, içimiz hafif.',
+      'ZIKKIM bir isyan değil. Sadece sıradanlığa karşı kutulu bir direniş. Adımız kötü, niyetimiz iyi. Kutumuz ağır, içimiz hafif.',
       'Size hayatınızı değiştireceğimizi söylemeyeceğiz. Söz veriyoruz: Bir içecek, bir içecek kadar söz verir. Gerisi pazarlama.',
       'Annen haklıymış. Bir gün hepimiz ZIKKIM içeceğiz. Biz sadece o günü biraz öne çektik.',
     ],

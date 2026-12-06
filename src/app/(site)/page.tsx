@@ -35,7 +35,7 @@ export default async function HomePage() {
     tv: <TvSection videos={videos} />,
     manifesto: <ManifestoSection paragraphs={s.copy.manifesto} />,
     stores: <StoresSection count={stores.length} cities={new Set(stores.map((x) => x.city)).size} />,
-    distributor: <><SloganBand tone="bone" items={['İÇİLECEK BAŞKA NE KALDI?', 'SIRADANLIĞA KARŞI GAZLI DİRENİŞ.']} /><DistributorSection /></>,
+    distributor: <><SloganBand tone="nazar" items={['İÇİLECEK BAŞKA NE KALDI?', 'SIRADANLIĞA KARŞI KUTULU DİRENİŞ.']} /><DistributorSection /></>,
     newsletter: <NewsletterSection />,
   };
 

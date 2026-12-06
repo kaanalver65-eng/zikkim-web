@@ -30,7 +30,7 @@ export function CartPage() {
               {l.image ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={l.image} alt="" className="h-full w-full object-cover" /> : <Can accent={l.accent} className="w-[34%]" label={null} />}
             </div>
             <div>
-              <Link href={`/urun/${l.slug}`} className="font-display text-3xl uppercase leading-none hover:text-blood">{l.name}</Link>
+              <Link href={`/urun/${l.slug}`} className="font-display text-3xl uppercase leading-none hover:text-accent">{l.name}</Link>
               <p className="label mt-2 opacity-60">{l.variantName} · {money(l.unitPrice)}</p>
               <div className="mt-5 flex items-center gap-4">
                 <div className="flex items-center border border-bone/30">
@@ -38,7 +38,7 @@ export function CartPage() {
                   <span className="w-8 text-center font-mono text-sm">{l.qty}</span>
                   <button className="p-3 disabled:opacity-30" onClick={() => setQty(l.variantId, l.qty + 1)} disabled={l.qty >= l.maxQty} aria-label="Artır"><IconPlus /></button>
                 </div>
-                <button onClick={() => remove(l.variantId)} className="label flex items-center gap-1 opacity-60 hover:text-blood hover:opacity-100"><IconClose className="h-3 w-3" /> Kaldır</button>
+                <button onClick={() => remove(l.variantId)} className="label flex items-center gap-1 opacity-60 hover:text-accent hover:opacity-100"><IconClose className="h-3 w-3" /> Kaldır</button>
               </div>
             </div>
             <p className="col-start-2 font-mono sm:col-start-3 sm:text-right">{money(l.unitPrice * l.qty)}</p>

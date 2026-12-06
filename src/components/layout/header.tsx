@@ -66,7 +66,7 @@ export function Header({ nav }: { nav: NavData }) {
       <a href="#icerik" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:bg-bone focus:p-3 focus:text-ink">İçeriğe geç</a>
       <div className={`sticky top-0 z-50 transition-transform duration-500 ${hidden ? '-translate-y-full' : 'translate-y-0'}`} onMouseLeave={scheduleClose}>
         <AnnouncementBar />
-        <header className={`relative transition-colors duration-500 ${solid ? 'bg-ink/95 backdrop-blur-md' : 'bg-gradient-to-b from-black/60 to-transparent'}`}>
+        <header className={`relative transition-colors duration-500 ${solid ? 'border-b border-bone/10 bg-ink/95 backdrop-blur-md' : 'border-b border-transparent bg-gradient-to-b from-black/70 to-transparent'}`}>
           <div className="container-x grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center">
             {/* Sol */}
             <nav className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8" aria-label="Ana menü">
@@ -78,7 +78,7 @@ export function Header({ nav }: { nav: NavData }) {
 
             {/* Orta */}
             <Link href="/" aria-label="ZIKKIM ana sayfa" className="justify-self-center" onMouseEnter={() => open(null)}>
-              <Logo className="h-6 w-[106px] text-bone transition-colors hover:text-blood sm:h-7 sm:w-[124px] lg:h-9 lg:w-[158px]" />
+              <Logo className="h-7 w-[118px] text-bone transition-opacity hover:opacity-80 sm:h-8 sm:w-[134px] lg:h-10 lg:w-[168px]" />
             </Link>
 
             {/* Sağ */}
@@ -86,14 +86,14 @@ export function Header({ nav }: { nav: NavData }) {
               <NavLink href="/cemiyet" className="hidden lg:inline-flex" onEnter={() => open(null)}>ZIKKIM CEMİYETİ</NavLink>
               <NavLink href="/hakkimizda" className="hidden xl:inline-flex" onEnter={() => open(null)}>HAKKIMIZDA</NavLink>
               <div className="flex items-center">
-                <button onClick={() => setSearch(true)} className="p-2 transition-colors hover:text-blood" aria-label="Ara"><IconSearch /></button>
-                <Link href="/hesabim" className="hidden p-2 transition-colors hover:text-blood sm:block" aria-label="Hesabım"><IconUser /></Link>
-                <button onClick={() => setCartOpen(true)} className="relative -mr-2 p-2 transition-colors hover:text-blood" aria-label={`Sepet, ${count} ürün`}>
+                <button onClick={() => setSearch(true)} className="p-2 transition-colors hover:text-accent" aria-label="Ara"><IconSearch /></button>
+                <Link href="/hesabim" className="hidden p-2 transition-colors hover:text-accent sm:block" aria-label="Hesabım"><IconUser /></Link>
+                <button onClick={() => setCartOpen(true)} className="relative -mr-2 p-2 transition-colors hover:text-accent" aria-label={`Sepet, ${count} ürün`}>
                   <IconBag />
                   <AnimatePresence>
                     {count > 0 && (
                       <motion.span key={count} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
-                        className="absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center bg-blood px-1 font-mono text-[10px] text-paper">
+                        className="absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center bg-nazar px-1 font-mono text-[10px] text-paper">
                         {count}
                       </motion.span>
                     )}
@@ -112,7 +112,7 @@ export function Header({ nav }: { nav: NavData }) {
                 animate={{ clipPath: 'inset(0 0 0% 0)' }}
                 exit={{ clipPath: 'inset(0 0 100% 0)' }}
                 transition={{ duration: 0.45, ease }}
-                className="absolute inset-x-0 top-full hidden bg-bone text-ink lg:block"
+                className="absolute inset-x-0 top-full hidden border-b border-ink/20 bg-bone text-ink lg:block"
                 onMouseEnter={() => open(menu)}
               >
                 {menu === 'icecekler' ? <BeverageMega nav={nav} /> : <ShopMega nav={nav} />}
@@ -132,7 +132,7 @@ export function Header({ nav }: { nav: NavData }) {
 function NavTrigger({ label, href, active, onEnter, onToggle }: { label: string; href: string; active: boolean; onEnter: () => void; onToggle: () => void }) {
   return (
     <div className="flex items-center" onMouseEnter={onEnter}>
-      <Link href={href} className={`link-u whitespace-nowrap font-display text-[13px] tracking-[0.08em] xl:text-[15px] ${active ? 'text-blood' : ''}`}>{label}</Link>
+      <Link href={href} className={`link-u whitespace-nowrap font-condensed text-[14px] font-semibold tracking-[0.16em] transition-colors xl:text-[15px] ${active ? 'text-bone' : 'text-bone/75 hover:text-bone'}`}>{label}</Link>
       <button onClick={onToggle} aria-expanded={active} aria-label={`${label} alt menüsü`} className="ml-1.5 p-1">
         <span className={`block h-1.5 w-1.5 rotate-45 border-b-2 border-r-2 border-current transition-transform ${active ? '-rotate-[135deg]' : ''}`} />
       </button>
@@ -144,18 +144,18 @@ function NavLink({ href, children, className = '', onEnter }: { href: string; ch
   const pathname = usePathname();
   const active = pathname.startsWith(href);
   return (
-    <Link href={href} onMouseEnter={onEnter} className={`link-u whitespace-nowrap font-display text-[13px] tracking-[0.08em] xl:text-[15px] ${active ? 'text-blood' : ''} ${className}`}>{children}</Link>
+    <Link href={href} onMouseEnter={onEnter} className={`link-u whitespace-nowrap font-condensed text-[14px] font-semibold tracking-[0.16em] transition-colors xl:text-[15px] ${active ? 'text-bone after:!scale-x-100 after:!bg-nazar-soft' : 'text-bone/75 hover:text-bone'} ${className}`}>{children}</Link>
   );
 }
 
 function MegaCol({ title, index, items }: { title: string; index: string; items: { href: string; label: string }[] }) {
   return (
     <div>
-      <p className="label mb-5 text-ink/50">[{index}] {title}</p>
+      <p className="label mb-5 flex items-center gap-3 text-ink/75"><span>N° {index}</span><span className="h-px w-6 bg-current opacity-50" />{title}</p>
       <ul className="space-y-1">
         {items.map((it, i) => (
           <motion.li key={it.href} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + i * 0.04, duration: 0.4 }}>
-            <Link href={it.href} className="group flex items-baseline gap-3 py-1 font-display text-3xl uppercase leading-none transition-colors hover:text-blood xl:text-4xl">
+            <Link href={it.href} className="group flex items-baseline gap-3 py-1 font-display text-3xl font-bold uppercase leading-none transition-colors hover:text-nazar xl:text-4xl">
               <span className="translate-x-0 transition-transform duration-300 group-hover:translate-x-2">{it.label}</span>
             </Link>
           </motion.li>
@@ -180,13 +180,13 @@ function BeverageMega({ nav }: { nav: NavData }) {
         { href: '/distributor', label: 'Sen de sat' },
         { href: '/manifesto', label: 'Manifesto' },
       ]} /></div>
-      <Link href={nav.featured ? `/urun/${nav.featured.slug}` : '/icecekler'} className="group relative col-span-5 flex overflow-hidden bg-ink text-bone">
+      <Link href={nav.featured ? `/urun/${nav.featured.slug}` : '/icecekler'} className="frame-metal group relative col-span-5 flex overflow-hidden bg-ink text-bone">
         <div className="relative z-10 flex flex-1 flex-col justify-between p-8">
           <p className="label text-bone/60">ÖNE ÇIKAN</p>
           <div>
             <p className="display text-6xl">{nav.featured?.name ?? 'İLK ZIKKIM'}</p>
             <p className="mt-3 text-sm text-bone/70">{nav.featured?.tagline ?? 'Çok yakında.'}</p>
-            <span className="mt-6 inline-flex items-center gap-2 font-display text-sm tracking-widest text-blood">İNCELE <IconArrow /></span>
+            <span className="sub mt-6 inline-flex items-center gap-2 text-sm text-accent">İNCELE <IconArrow /></span>
           </div>
         </div>
         <div className="relative w-[38%] py-6 pr-8 transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-2">
@@ -209,7 +209,7 @@ function ShopMega({ nav }: { nav: NavData }) {
       } /></div>
       <div className="col-span-5 grid grid-cols-2 gap-px bg-ink/15">
         {['SOKAKTA GİYİLİR.', 'OFİSTE KONUŞULUR.'].map((t, i) => (
-          <Link key={t} href={i === 0 ? '/dukkan/giyim' : '/cemiyet'} className="group flex aspect-[4/5] flex-col justify-end bg-coal p-6 text-bone transition-colors hover:bg-blood">
+          <Link key={t} href={i === 0 ? '/dukkan/giyim' : '/cemiyet'} className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden bg-coal p-6 text-bone transition-colors hover:bg-cobalt">
             <span className="label text-bone/50">{i === 0 ? 'GİYİM' : 'ERKEN ERİŞİM'}</span>
             <span className="display mt-2 text-4xl">{t}</span>
           </Link>
@@ -237,7 +237,7 @@ function MobileMenu({ open, onClose, nav }: { open: boolean; onClose: () => void
           initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.5, ease }}>
           <div className="container-x flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-bone/10">
             <button onClick={onClose} className="-ml-2 p-2" aria-label="Menüyü kapat"><IconClose className="h-6 w-6" /></button>
-            <Logo className="h-6 w-[106px] text-bone" />
+            <Logo className="h-7 w-[118px] text-bone" />
             <Link href="/hesabim" className="-mr-2 p-2" aria-label="Hesabım"><IconUser /></Link>
           </div>
           <nav className="container-x flex-1 overflow-y-auto py-6">
@@ -248,7 +248,7 @@ function MobileMenu({ open, onClose, nav }: { open: boolean; onClose: () => void
                     <>
                       <button className="flex w-full items-center justify-between py-4 text-left" onClick={() => setSub(sub === l.label ? null : l.label)} aria-expanded={sub === l.label}>
                         <span className="display text-[13vw] leading-none xs:text-5xl">{l.label}</span>
-                        <span className={`text-3xl text-blood transition-transform ${sub === l.label ? 'rotate-45' : ''}`}>+</span>
+                        <span className={`text-3xl font-light text-nazar-soft transition-transform ${sub === l.label ? 'rotate-45' : ''}`}>+</span>
                       </button>
                       <AnimatePresence>
                         {sub === l.label && (
@@ -268,7 +268,7 @@ function MobileMenu({ open, onClose, nav }: { open: boolean; onClose: () => void
               ))}
             </ul>
           </nav>
-          <div className="container-x flex shrink-0 flex-wrap gap-x-6 gap-y-2 border-t border-bone/10 py-5 label text-bone/60">
+          <div className="container-x flex shrink-0 flex-wrap gap-x-6 gap-y-2 border-t border-bone/10 py-5 label text-silver">
             <Link href="/hesabim">Hesabım</Link><Link href="/sss">SSS</Link><Link href="/iletisim">İletişim</Link>
             {Object.entries(social).filter(([, v]) => v).map(([k, v]) => <a key={k} href={v} target="_blank" rel="noreferrer">{k}</a>)}
           </div>
@@ -290,14 +290,14 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <div className="container-x flex h-full flex-col pt-[18vh]">
             <button onClick={onClose} className="absolute right-5 top-5 p-2" aria-label="Aramayı kapat"><IconClose className="h-7 w-7" /></button>
-            <p className="label mb-4 text-bone/50">NE ARIYORSUN? (ZIKKIM OLMASIN?)</p>
+            <p className="label mb-4 text-silver">NE ARIYORSUN? (ZIKKIM OLMASIN?)</p>
             <form onSubmit={(e) => { e.preventDefault(); if (q.trim()) router.push(`/arama?q=${encodeURIComponent(q.trim())}`); }}>
               <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} placeholder="ARA" aria-label="Arama"
-                className="w-full border-b-2 border-bone/30 bg-transparent pb-3 font-display text-[14vw] uppercase leading-none outline-none placeholder:text-bone/15 focus:border-blood md:text-[8vw]" />
+                className="w-full border-b border-bone/30 bg-transparent pb-3 font-display text-[14vw] font-bold uppercase leading-none outline-none placeholder:text-bone/15 focus:border-nazar-soft md:text-[8vw]" />
             </form>
             <div className="mt-8 flex flex-wrap gap-3">
               {['İçecekler', 'Tişört', 'Cemiyet', 'Satış noktaları'].map((t) => (
-                <button key={t} onClick={() => router.push(`/arama?q=${encodeURIComponent(t)}`)} className="border border-bone/25 px-4 py-2 label hover:border-blood hover:text-blood">{t}</button>
+                <button key={t} onClick={() => router.push(`/arama?q=${encodeURIComponent(t)}`)} className="border border-bone/25 px-4 py-2 label hover:border-accent hover:text-accent">{t}</button>
               ))}
             </div>
           </div>

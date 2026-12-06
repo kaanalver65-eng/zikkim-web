@@ -17,7 +17,7 @@ function Row({ productId, v, kind }: { productId: number; v?: V; kind: string })
       <label className="flex items-center gap-2 pb-2.5 text-xs"><input type="checkbox" name="active" defaultChecked={v?.active ?? true} className="check" /> Aktif</label>
       <div className="flex gap-2"><input type="hidden" name="sort" value={v?.sort ?? 99} />
         <button className={v ? abtn : abtnPrimary}>{v ? 'Kaydet' : 'Ekle'}</button>
-        {v && <button formAction={deleteVariant} className="px-2 text-xs text-blood underline">Sil</button>}
+        {v && <button formAction={deleteVariant} className="px-2 text-xs text-accent underline">Sil</button>}
       </div>
       <datalist id={`presets-${kind}`}>{presets.map((p) => <option key={p} value={p} />)}</datalist>
     </form>
