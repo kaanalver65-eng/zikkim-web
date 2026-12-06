@@ -51,12 +51,12 @@ export function CheckoutForm({ user, addresses, testMode }: { user: { email: str
     });
   };
   const f = (k: keyof Addr) => ({ value: (a[k] ?? '') as string, onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setA({ ...a, [k]: e.target.value }) });
-  const E = ({ k }: { k: string }) => (errors[k] ? <span className="mt-1 block text-xs text-blood">{errors[k]}</span> : null);
+  const E = ({ k }: { k: string }) => (errors[k] ? <span className="mt-1 block text-xs text-error">{errors[k]}</span> : null);
 
   return (
     <form onSubmit={submit} className="grid gap-12 lg:grid-cols-12" noValidate>
       <div className="space-y-12 lg:col-span-7">
-        {testMode && <p className="border-2 border-blood p-4 text-sm"><b>TEST ORTAMI.</b> Gerçek ödeme alınmaz, kart bilgisi istenmez. Ödeme adımında sonucu siz seçersiniz.</p>}
+        {testMode && <p className="border-2 border-accent p-4 text-sm"><b>TEST ORTAMI.</b> Gerçek ödeme alınmaz, kart bilgisi istenmez. Ödeme adımında sonucu siz seçersiniz.</p>}
         <fieldset>
           <legend className="display mb-6 text-3xl">01 · İLETİŞİM</legend>
           {!user && <p className="mb-4 text-sm opacity-70">Hesabın var mı? <Link href="/giris?next=/odeme" className="underline">Giriş yap</Link> — ya da misafir olarak devam et.</p>}
@@ -66,7 +66,7 @@ export function CheckoutForm({ user, addresses, testMode }: { user: { email: str
           <legend className="display mb-6 text-3xl">02 · TESLİMAT ADRESİ</legend>
           {addresses.length > 0 && (
             <div className="mb-6 flex flex-wrap gap-2">{addresses.map((ad) => (
-              <button type="button" key={ad.id} onClick={() => setA(ad)} className="label border border-bone/25 px-3 py-2 hover:border-blood">{ad.title}</button>
+              <button type="button" key={ad.id} onClick={() => setA(ad)} className="label border border-bone/25 px-3 py-2 hover:border-accent">{ad.title}</button>
             ))}</div>
           )}
           <div className="grid gap-6 sm:grid-cols-2">
@@ -106,11 +106,11 @@ export function CheckoutForm({ user, addresses, testMode }: { user: { email: str
           {quote?.coupon && <p className="mt-2 text-xs">✓ {quote.coupon.code}: {quote.coupon.label} <button type="button" className="underline" onClick={() => { setApplied(undefined); setCoupon(''); }}>kaldır</button></p>}
           <dl className="mt-6 space-y-2 font-mono text-sm">
             <div className="flex justify-between"><dt>Ara toplam</dt><dd>{money(quote?.subtotal ?? 0)}</dd></div>
-            {!!quote?.discount && <div className="flex justify-between text-blood"><dt>İndirim</dt><dd>−{money(quote.discount)}</dd></div>}
+            {!!quote?.discount && <div className="flex justify-between text-accent"><dt>İndirim</dt><dd>−{money(quote.discount)}</dd></div>}
             <div className="flex justify-between"><dt>Kargo</dt><dd>{quote ? (quote.shipping ? money(quote.shipping) : 'Ücretsiz') : '—'}</dd></div>
             <div className="flex justify-between border-t border-bone/20 pt-3 text-lg"><dt>Toplam</dt><dd>{money(quote?.total ?? 0)}</dd></div>
           </dl>
-          {(quote?.message || msg) && <p role="alert" className="mt-4 border-l-4 border-blood pl-3 text-sm text-blood">{msg ?? quote?.message}</p>}
+          {(quote?.message || msg) && <p role="alert" className="mt-4 border-l-4 border-accent pl-3 text-sm text-accent">{msg ?? quote?.message}</p>}
           <button type="submit" disabled={pending || !quote?.lines.some((l) => l.available)} className="btn btn-red mt-6 w-full"><span>{pending ? 'İŞLENİYOR…' : testMode ? 'TEST ÖDEMESİNE GEÇ' : 'GÜVENLİ ÖDEMEYE GEÇ'}</span></button>
           <p className="mt-3 text-center text-[11px] opacity-50">Kart bilgilerin bu sitede saklanmaz.</p>
         </div>

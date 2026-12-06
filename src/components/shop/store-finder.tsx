@@ -65,10 +65,10 @@ export function StoreFinder({ stores }: { stores: StoreItem[] }) {
         <ul className="mt-3 max-h-[60vh] divide-y divide-bone/15 overflow-y-auto border-y border-bone/15">
           {list.map((s) => (
             <li key={s.id}>
-              <button onClick={() => setSel(s)} className={`w-full px-1 py-4 text-left transition-colors ${sel?.id === s.id ? 'text-blood' : 'hover:text-blood'}`}>
+              <button onClick={() => setSel(s)} className={`w-full px-1 py-4 text-left transition-colors ${sel?.id === s.id ? 'text-accent' : 'hover:text-accent'}`}>
                 <p className="font-display text-xl uppercase">{s.name}</p>
                 <p className="mt-1 text-sm opacity-70">{s.address}, {s.district}/{s.city}</p>
-                <p className="label mt-1 opacity-50">{[s.type, s.hours, me && s.lat && s.lng ? `${dist(me, [s.lat, s.lng]).toFixed(1)} km` : null].filter(Boolean).join(' · ')}</p>
+                <p className="label mt-1 opacity-75">{[s.type, s.hours, me && s.lat && s.lng ? `${dist(me, [s.lat, s.lng]).toFixed(1)} km` : null].filter(Boolean).join(' · ')}</p>
               </button>
             </li>
           ))}

@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           {o.note && <><p className="label mt-4 text-[10px] text-bone/50">Müşteri notu</p><p className="text-sm">{o.note}</p></>}
         </Card>
       </div>
-      {reqs.length > 0 && <Card className="mt-6"><p className="label text-[10px] text-blood">İptal / iade talepleri</p>{reqs.map((r) => <p key={r.id} className="mt-2 text-sm">{r.type === 'cancel' ? 'İptal' : 'İade'} · {r.status} · {r.reason} <Link href={`/admin/r/iadeler/${r.id}`} className="underline">yönet</Link></p>)}</Card>}
+      {reqs.length > 0 && <Card className="mt-6"><p className="label text-[10px] text-accent">İptal / iade talepleri</p>{reqs.map((r) => <p key={r.id} className="mt-2 text-sm">{r.type === 'cancel' ? 'İptal' : 'İade'} · {r.status} · {r.reason} <Link href={`/admin/r/iadeler/${r.id}`} className="underline">yönet</Link></p>)}</Card>}
       <div className="mt-8"><OrderEditForm o={{ id: o.id, status: o.status, carrier: o.carrier, trackingNo: o.trackingNo, adminNote: o.adminNote }} /></div>
     </>
   );

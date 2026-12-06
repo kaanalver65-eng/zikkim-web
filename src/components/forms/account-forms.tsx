@@ -43,7 +43,7 @@ export function ReturnForm({ orderId, canCancel, canReturn }: { orderId: number;
   const [open, setOpen] = useState(false);
   if (!canCancel && !canReturn) return null;
   if (state?.ok) return <FormMessage state={state} />;
-  if (!open) return <button onClick={() => setOpen(true)} className="label underline opacity-70 hover:text-blood">{canCancel ? 'İptal talebi oluştur' : 'İade talebi oluştur'}</button>;
+  if (!open) return <button onClick={() => setOpen(true)} className="label underline opacity-70 hover:text-accent">{canCancel ? 'İptal talebi oluştur' : 'İade talebi oluştur'}</button>;
   return (
     <form action={action} className="mt-3 space-y-3">
       <input type="hidden" name="orderId" value={orderId} /><input type="hidden" name="type" value={canCancel ? 'cancel' : 'return'} />

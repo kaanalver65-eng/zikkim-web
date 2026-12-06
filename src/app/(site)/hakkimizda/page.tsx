@@ -18,7 +18,7 @@ export default function Page() {
       <section className="container-x grid gap-px bg-bone/10 pb-px md:grid-cols-2">
         {facts.map(([k, v], i) => (
           <Reveal key={k} delay={i * 0.06} className="bg-ink p-8 md:p-12">
-            <p className="label text-blood">{k}</p><p className="display mt-6 text-4xl md:text-5xl">{v}</p>
+            <p className="label text-accent">{k}</p><p className="display mt-6 text-4xl md:text-5xl">{v}</p>
           </Reveal>
         ))}
       </section>

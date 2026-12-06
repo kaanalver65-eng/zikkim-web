@@ -21,7 +21,7 @@ export function LoadingScreen() {
           exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.7, ease: [0.7, 0, 0.2, 1] }}>
           <div className="w-[70vw] max-w-[640px] overflow-hidden">
             <motion.div initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}>
-              <Logo className="aspect-[2.94/1] w-full text-bone" />
+              <Logo className="aspect-[4.2/1] w-full text-bone" />
             </motion.div>
           </div>
           <motion.p className="label absolute bottom-10 text-bone/50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>

@@ -41,7 +41,7 @@ function ImagesInput({ name, value, label }: { name: string; value: string[]; la
             <img src={u} alt="" className="h-full w-full object-cover" />
             <div className="absolute inset-x-0 bottom-0 flex justify-between bg-black/70 text-[10px]">
               <button type="button" disabled={i === 0} onClick={() => { const l = [...list]; [l[i - 1], l[i]] = [l[i], l[i - 1]]; setList(l); }} className="px-1.5 py-0.5 disabled:opacity-30">←</button>
-              <button type="button" onClick={() => setList(list.filter((_, k) => k !== i))} className="px-1.5 py-0.5 text-blood">Sil</button>
+              <button type="button" onClick={() => setList(list.filter((_, k) => k !== i))} className="px-1.5 py-0.5 text-accent">Sil</button>
             </div>
           </div>
         ))}
@@ -75,7 +75,7 @@ export function FieldInput({ f, v }: { f: Field; v: unknown }) {
     case 'datetime':
       return <label className="block">{L}<input type="datetime-local" name={f.name} defaultValue={dt(v as string)} className={`${common} mt-1`} />{help}</label>;
     case 'color':
-      return <label className="block">{L}<div className="mt-1 flex gap-2"><input type="color" defaultValue={(v as string) || '#A50E19'} onChange={(e) => { const t = e.currentTarget.nextElementSibling as HTMLInputElement; t.value = e.target.value; }} className="h-10 w-12 border border-white/15 bg-transparent" /><input name={f.name} defaultValue={(v as string) ?? ''} placeholder="#A50E19" className={`${common} font-mono`} /></div>{help}</label>;
+      return <label className="block">{L}<div className="mt-1 flex gap-2"><input type="color" defaultValue={(v as string) || '#204B91'} onChange={(e) => { const t = e.currentTarget.nextElementSibling as HTMLInputElement; t.value = e.target.value; }} className="h-10 w-12 border border-white/15 bg-transparent" /><input name={f.name} defaultValue={(v as string) ?? ''} placeholder="#204B91" className={`${common} font-mono`} /></div>{help}</label>;
     case 'image': return <div><ImageInput name={f.name} value={(v as string) ?? null} label={f.label} />{help}</div>;
     case 'images': return <div><ImagesInput name={f.name} value={(v as string[]) ?? []} label={f.label} />{help}</div>;
     default:

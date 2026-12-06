@@ -178,7 +178,7 @@ export async function saveSettings(_: FormState, fd: FormData): Promise<FormStat
       case 'general': await setSetting('general', { siteName: g('siteName') || 'ZIKKIM', tagline: g('tagline'), contactEmail: g('contactEmail'), salesEmail: g('salesEmail'), phone: g('phone'), address: g('address'), companyLegalName: g('companyLegalName') }); break;
       case 'brand': {
         const hex = (k: string, d: string) => (/^#[0-9a-f]{6}$/i.test(g(k)) ? g(k) : d);
-        await setSetting('brand', { black: hex('black', cur.brand.black), bone: hex('bone', cur.brand.bone), red: hex('red', cur.brand.red), coal: hex('coal', cur.brand.coal), white: hex('white', cur.brand.white) });
+        await setSetting('brand', { black: hex('black', cur.brand.black), coal: hex('coal', cur.brand.coal), bone: hex('bone', cur.brand.bone), silver: hex('silver', cur.brand.silver), red: hex('red', cur.brand.red), cobalt: hex('cobalt', cur.brand.cobalt), white: hex('white', cur.brand.white) });
         break;
       }
       case 'logo': {

@@ -8,7 +8,7 @@ export function Field({ label, name, error, className = '', ...rest }: React.Inp
     <label className={`block ${className}`}>
       <span className="label opacity-60">{label}{rest.required && ' *'}</span>
       <input name={name} className="field" aria-invalid={!!error} {...rest} />
-      {error && <span className="mt-1 block text-xs text-blood">{error}</span>}
+      {error && <span className="mt-1 block text-xs text-error">{error}</span>}
     </label>
   );
 }
@@ -21,7 +21,7 @@ export function Select({ label, name, options, error, className = '', ...rest }:
         <option value="" disabled>Seç</option>
         {options.map((o) => <option key={o} value={o}>{o}</option>)}
       </select>
-      {error && <span className="mt-1 block text-xs text-blood">{error}</span>}
+      {error && <span className="mt-1 block text-xs text-error">{error}</span>}
     </label>
   );
 }
@@ -31,7 +31,7 @@ export function TextArea({ label, name, error, className = '', ...rest }: React.
     <label className={`block ${className}`}>
       <span className="label opacity-60">{label}{rest.required && ' *'}</span>
       <textarea name={name} rows={4} className="field resize-y" aria-invalid={!!error} {...rest} />
-      {error && <span className="mt-1 block text-xs text-blood">{error}</span>}
+      {error && <span className="mt-1 block text-xs text-error">{error}</span>}
     </label>
   );
 }
@@ -44,12 +44,12 @@ export function ConsentBoxes({ errors, marketingRequired = false, marketingLabel
         <input type="checkbox" name="kvkk" className="check" required />
         <span className="opacity-80"><Link href="/yasal/kvkk-aydinlatma-metni" target="_blank" className="underline">KVKK Aydınlatma Metni</Link>&apos;ni okudum. *</span>
       </label>
-      {errors?.kvkk && <p className="text-xs text-blood">{errors.kvkk}</p>}
+      {errors?.kvkk && <p className="text-xs text-error">{errors.kvkk}</p>}
       {showMarketing && <label className="flex gap-3">
         <input type="checkbox" name="marketing" className="check" required={marketingRequired} />
         <span className="opacity-80">{marketingLabel ?? 'Kampanya ve duyuruların e-posta ile gönderilmesi için'} <Link href="/yasal/acik-riza-metni" target="_blank" className="underline">açık rıza</Link> veriyorum.{marketingRequired ? ' *' : ' (İsteğe bağlı)'}</span>
       </label>}
-      {errors?.marketing && <p className="text-xs text-blood">{errors.marketing}</p>}
+      {errors?.marketing && <p className="text-xs text-error">{errors.marketing}</p>}
     </div>
   );
 }
@@ -65,5 +65,5 @@ export function Submit({ children, className = 'btn btn-red' }: { children: Reac
 
 export function FormMessage({ state }: { state: FormState }) {
   if (!state) return null;
-  return <p role="status" className={`mt-4 border-l-4 px-3 py-2 text-sm ${state.ok ? 'border-current' : 'border-blood text-blood'}`}>{state.message}</p>;
+  return <p role="status" className={`mt-4 border-l-4 px-3 py-2 text-sm ${state.ok ? 'border-current' : 'border-error text-error'}`}>{state.message}</p>;
 }

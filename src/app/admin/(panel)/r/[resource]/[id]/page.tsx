@@ -39,7 +39,7 @@ export default async function EditPage({ params, searchParams }: { params: Promi
       {!isNew && res.canDelete && (
         <form action={deleteRecord} className="mt-16 border-t border-white/10 pt-6">
           <input type="hidden" name="__resource" value={resource} /><input type="hidden" name="__id" value={id} />
-          <button className="text-xs uppercase tracking-wider text-blood underline">Bu kaydı kalıcı olarak sil</button>
+          <button className="text-xs uppercase tracking-wider text-accent underline">Bu kaydı kalıcı olarak sil</button>
         </form>
       )}
     </>

@@ -14,9 +14,9 @@ export default async function Page() {
         {list.length ? (
           <ul className="space-y-4">{list.map((a) => (
             <li key={a.id} className="border border-bone/20 p-5">
-              <p className="font-display text-xl uppercase">{a.title}{a.isDefault && <span className="label ml-3 text-blood">VARSAYILAN</span>}</p>
+              <p className="font-display text-xl uppercase">{a.title}{a.isDefault && <span className="label ml-3 text-accent">VARSAYILAN</span>}</p>
               <p className="mt-2 text-sm opacity-75">{a.fullName} · {a.phone}<br />{a.line}<br />{a.district} / {a.city} {a.postalCode}</p>
-              <form action={deleteAddress} className="mt-3"><input type="hidden" name="id" value={a.id} /><button className="label underline opacity-60 hover:text-blood">Sil</button></form>
+              <form action={deleteAddress} className="mt-3"><input type="hidden" name="id" value={a.id} /><button className="label underline opacity-60 hover:text-accent">Sil</button></form>
             </li>
           ))}</ul>
         ) : <p className="opacity-60">Kayıtlı adres yok.</p>}
