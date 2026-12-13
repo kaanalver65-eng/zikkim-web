@@ -24,3 +24,9 @@ export const CEMIYET_PERKS: { t: string; d: string; active: boolean }[] = [
   { t: 'Sadakat sistemi', d: 'İçtikçe kazandığın bir şeyler.', active: false },
   { t: 'Dijital üyelik kartı', d: 'Cüzdanına eklenebilen kart.', active: false },
 ];
+
+/**
+ * Header/mobil menüde "Satış Noktaları" bağlantısı. Lansmana kadar gizli.
+ * Sayfa (/satis-noktalari), admin kaynağı ve veriler yerinde durur; yeniden açmak için true yapın.
+ */
+export const SHOW_STORE_LOCATOR_IN_NAV = false;

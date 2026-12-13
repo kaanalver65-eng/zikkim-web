@@ -9,6 +9,7 @@ import { Can } from '@/components/ui/can';
 import { IconBag, IconClose, IconMenu, IconSearch, IconUser, IconArrow } from '@/components/ui/icons';
 import { useCart, cartCount } from '@/lib/cart-store';
 import { AnnouncementBar } from './announcement-bar';
+import { SHOW_STORE_LOCATOR_IN_NAV } from '@/lib/constants';
 
 export type NavData = {
   beverages: { slug: string; name: string }[];
@@ -67,12 +68,12 @@ export function Header({ nav }: { nav: NavData }) {
       <div className={`sticky top-0 z-50 transition-transform duration-500 ${hidden ? '-translate-y-full' : 'translate-y-0'}`} onMouseLeave={scheduleClose}>
         <AnnouncementBar />
         <header className={`relative transition-colors duration-500 ${solid ? 'border-b border-bone/10 bg-ink/95 backdrop-blur-md' : 'border-b border-transparent bg-gradient-to-b from-black/70 to-transparent'}`}>
-          <div className="container-x grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center">
+          <div className="container-x grid h-[var(--header-h)] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
             {/* Sol */}
-            <nav className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8" aria-label="Ana menü">
+            <nav className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-8" aria-label="Ana menü">
               <NavTrigger label="İÇECEKLER" href="/icecekler" active={menu === 'icecekler'} onEnter={() => open('icecekler')} onToggle={() => setMenu(menu === 'icecekler' ? null : 'icecekler')} />
               <NavTrigger label="ZIKKIM DÜKKANI" href="/dukkan" active={menu === 'dukkan'} onEnter={() => open('dukkan')} onToggle={() => setMenu(menu === 'dukkan' ? null : 'dukkan')} />
-              <NavLink href="/satis-noktalari" onEnter={() => open(null)}>SATIŞ NOKTALARI</NavLink>
+              {SHOW_STORE_LOCATOR_IN_NAV && <NavLink href="/satis-noktalari" onEnter={() => open(null)}>SATIŞ NOKTALARI</NavLink>}
             </nav>
             <button className="-ml-2 p-2 lg:hidden" onClick={() => setMobile(true)} aria-label="Menüyü aç"><IconMenu className="h-6 w-6" /></button>
 
@@ -82,7 +83,7 @@ export function Header({ nav }: { nav: NavData }) {
             </Link>
 
             {/* Sağ */}
-            <div className="flex items-center justify-end gap-1 whitespace-nowrap sm:gap-2 lg:gap-5 xl:gap-7">
+            <div className="flex items-center justify-end gap-1 whitespace-nowrap sm:gap-2 lg:gap-6 xl:gap-8">
               <NavLink href="/cemiyet" className="hidden lg:inline-flex" onEnter={() => open(null)}>ZIKKIM CEMİYETİ</NavLink>
               <NavLink href="/hakkimizda" className="hidden xl:inline-flex" onEnter={() => open(null)}>HAKKIMIZDA</NavLink>
               <div className="flex items-center">
@@ -132,7 +133,7 @@ export function Header({ nav }: { nav: NavData }) {
 function NavTrigger({ label, href, active, onEnter, onToggle }: { label: string; href: string; active: boolean; onEnter: () => void; onToggle: () => void }) {
   return (
     <div className="flex items-center" onMouseEnter={onEnter}>
-      <Link href={href} className={`link-u whitespace-nowrap font-condensed text-[14px] font-semibold tracking-[0.16em] transition-colors xl:text-[15px] ${active ? 'text-bone' : 'text-bone/75 hover:text-bone'}`}>{label}</Link>
+      <Link href={href} className={`link-u whitespace-nowrap font-condensed text-[14px] font-semibold tracking-[0.12em] transition-colors xl:text-[15px] ${active ? 'text-bone' : 'text-bone/75 hover:text-bone'}`}>{label}</Link>
       <button onClick={onToggle} aria-expanded={active} aria-label={`${label} alt menüsü`} className="ml-1.5 p-1">
         <span className={`block h-1.5 w-1.5 rotate-45 border-b-2 border-r-2 border-current transition-transform ${active ? '-rotate-[135deg]' : ''}`} />
       </button>
@@ -144,7 +145,7 @@ function NavLink({ href, children, className = '', onEnter }: { href: string; ch
   const pathname = usePathname();
   const active = pathname.startsWith(href);
   return (
-    <Link href={href} onMouseEnter={onEnter} className={`link-u whitespace-nowrap font-condensed text-[14px] font-semibold tracking-[0.16em] transition-colors xl:text-[15px] ${active ? 'text-bone after:!scale-x-100 after:!bg-nazar-soft' : 'text-bone/75 hover:text-bone'} ${className}`}>{children}</Link>
+    <Link href={href} onMouseEnter={onEnter} className={`link-u whitespace-nowrap font-condensed text-[14px] font-semibold tracking-[0.12em] transition-colors xl:text-[15px] ${active ? 'text-bone after:!scale-x-100 after:!bg-nazar-soft' : 'text-bone/75 hover:text-bone'} ${className}`}>{children}</Link>
   );
 }
 
@@ -225,7 +226,7 @@ function MobileMenu({ open, onClose, nav }: { open: boolean; onClose: () => void
   const links: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
     { label: 'İÇECEKLER', href: '/icecekler', children: [{ label: 'Tüm içecekler', href: '/icecekler' }, ...nav.beverages.map((c) => ({ label: c.name, href: `/icecekler/${c.slug}` }))] },
     { label: 'ZIKKIM DÜKKANI', href: '/dukkan', children: [{ label: 'Hepsi', href: '/dukkan' }, ...nav.merch.map((c) => ({ label: c.name, href: `/dukkan/${c.slug}` }))] },
-    { label: 'SATIŞ NOKTALARI', href: '/satis-noktalari' },
+    ...(SHOW_STORE_LOCATOR_IN_NAV ? [{ label: 'SATIŞ NOKTALARI', href: '/satis-noktalari' }] : []),
     { label: 'ZIKKIM CEMİYETİ', href: '/cemiyet' },
     { label: 'ZIKKIM TV', href: '/tv' },
     { label: 'HAKKIMIZDA', href: '/hakkimizda' },
