@@ -14,7 +14,7 @@ export function AnnouncementBar() {
             {items.map((a, i) => (
               <span key={i} className="flex items-center whitespace-nowrap font-condensed text-[13px] font-semibold tracking-[0.18em]">
                 <span className="px-8">{a}</span>
-                <span className="relative flex h-2.5 w-2.5 items-center justify-center rounded-full bg-nazar"><span className="h-1 w-1 rounded-full bg-paper" /></span>
+                <svg viewBox="0 0 10 10" className="h-2.5 w-2.5 shrink-0" aria-hidden><path d="M5 0l1.15 3.85L10 5 6.15 6.15 5 10 3.85 6.15 0 5l3.85-1.15z" className="fill-nazar-soft" /><circle cx="5" cy="5" r="1.1" className="fill-paper" /></svg>
               </span>
             ))}
           </div>
