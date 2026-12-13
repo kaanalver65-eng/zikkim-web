@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
 import { useActionState, useRef, useState } from 'react';
-import { money } from '@/lib/format';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ProductCard, type CardProduct } from '@/components/shop/product-card';
 import { Reveal, SplitHeading } from '@/components/ui/reveal';
@@ -31,14 +30,14 @@ export function SloganBand({ items, tone = 'ink' }: { items: string[]; tone?: 'i
   const cls = tone === 'bone' ? 'bg-bone text-ink' : tone === 'nazar' || tone === 'red' ? 'bg-nazar text-paper' : 'bg-coal text-bone';
   const all = [...items, ...items];
   return (
-    <div className={`overflow-hidden border-y border-current/10 py-3 md:py-5 ${cls}`} style={{ borderColor: 'color-mix(in srgb, currentColor 12%, transparent)' }} aria-hidden>
+    <div className={`overflow-hidden border-y border-current/10 py-4 md:py-5 ${cls}`} style={{ borderColor: 'color-mix(in srgb, currentColor 12%, transparent)' }} aria-hidden>
       <div className="flex w-max animate-marquee [animation-duration:90s]">
         {[0, 1].map((k) => (
           <div key={k} className="flex items-center">
             {all.map((t, i) => (
               <span key={i} className="flex items-center whitespace-nowrap">
-                <span className="display px-5 text-[1.75rem] md:px-10 md:text-6xl">{t}</span>
-                <NazarEye className="h-4 w-4 md:h-7 md:w-7" />
+                <span className="display px-7 text-4xl md:px-10 md:text-6xl">{t}</span>
+                <NazarEye className="h-5 w-5 md:h-7 md:w-7" />
               </span>
             ))}
           </div>
@@ -49,34 +48,26 @@ export function SloganBand({ items, tone = 'ink' }: { items: string[]; tone?: 'i
 }
 
 /* ---------- Koleksiyon ---------- */
-export function CollectionSection({ products, discover }: { products: CardProduct[]; discover?: { label: string; href: string } | null }) {
+export function CollectionSection({ products }: { products: CardProduct[] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const scrollBy = (d: number) => scroller.current?.scrollBy({ left: d * scroller.current.clientWidth * 0.8, behavior: 'smooth' });
   const teasers = Math.max(0, 3 - products.length);
   return (
-    <section id="koleksiyon" className="surface-light-mobile relative bg-ink pb-14 pt-12 max-md:bg-bone max-md:text-ink md:py-32">
-      <div className="container-x mb-8 grid gap-5 md:mb-12 md:grid-cols-12 md:items-end md:gap-8">
-        <div className="max-md:text-center md:col-span-8">
-          <SectionTag className="mb-4 text-silver max-md:justify-center max-md:text-ink/60 md:mb-6">İÇECEKLER</SectionTag>
-          <SplitHeading lines={['BİR ZIKKIM', 'EKSİKTİ.']} className="display text-[clamp(3.25rem,15vw,4.5rem)] md:text-[clamp(3.6rem,11vw,11rem)]" />
+    <section id="koleksiyon" className="relative bg-ink py-24 md:py-32">
+      <div className="container-x mb-12 grid gap-8 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-8">
+          <SectionTag className="mb-6 text-silver">İÇECEKLER</SectionTag>
+          <SplitHeading lines={['BİR ZIKKIM', 'EKSİKTİ.']} className="display text-[clamp(3.6rem,11vw,11rem)]" />
         </div>
-        <div className="flex items-end justify-between gap-6 max-md:justify-center md:col-span-4 md:flex-col md:items-end">
-          <p className="max-w-xs text-silver max-md:text-center max-md:text-ink/70 md:text-right">Normal bir içecek markası kurmadık. Daha kötüsünü yaptık.</p>
+        <div className="flex items-end justify-between gap-6 md:col-span-4 md:flex-col md:items-end">
+          <p className="max-w-xs text-silver md:text-right">Normal bir içecek markası kurmadık. Daha kötüsünü yaptık.</p>
           <div className="hidden gap-2 md:flex">
             <button onClick={() => scrollBy(-1)} className="grid h-12 w-12 place-items-center border border-bone/25 transition-colors hover:border-bone hover:bg-bone hover:text-ink" aria-label="Önceki"><IconArrowLeft /></button>
             <button onClick={() => scrollBy(1)} className="grid h-12 w-12 place-items-center border border-bone/25 transition-colors hover:border-bone hover:bg-bone hover:text-ink" aria-label="Sonraki"><IconArrow /></button>
           </div>
         </div>
       </div>
-      {/* Mobil vitrin: fildişi zemin, çerçevesiz, büyük ürün; yatay kaydırma */}
-      <MobileShowcase products={products} teasers={teasers} />
-      {discover && (
-        <div className="container-x mt-8 flex justify-center md:hidden">
-          <Link href={discover.href} className="btn btn-outline-dark min-h-[52px] w-[min(248px,100%)] rounded-[1px] px-5 tracking-[0.12em]"><span>{discover.label}</span></Link>
-        </div>
-      )}
-
-      <div ref={scroller} className="no-scrollbar hidden snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 sm:px-8 md:flex lg:px-12 [scroll-padding-left:1.25rem] sm:[scroll-padding-left:2rem] lg:[scroll-padding-left:3rem]">
+      <div ref={scroller} className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 sm:px-8 lg:px-12 [scroll-padding-left:1.25rem] sm:[scroll-padding-left:2rem] lg:[scroll-padding-left:3rem]">
         {products.map((p, i) => (
           <div key={p.id} className="w-[84vw] shrink-0 snap-start xs:w-[80vw] sm:w-[46vw] lg:w-[31vw] 3xl:w-[26vw]"><ProductCard p={p} index={i} editorial tagline={i === 0 ? 'İlk çıkan bu. İlk tükenen de bu olacak.' : undefined} /></div>
         ))}
@@ -93,52 +84,8 @@ export function CollectionSection({ products, discover }: { products: CardProduc
         ))}
         <div className="w-1 shrink-0" />
       </div>
-      <div className="container-x mt-10 hidden md:block"><Link href="/icecekler" className="sub link-u text-sm text-bone/80 hover:text-bone">TÜM İÇECEKLER →</Link></div>
+      <div className="container-x mt-10"><Link href="/icecekler" className="sub link-u text-sm text-bone/80 hover:text-bone">TÜM İÇECEKLER →</Link></div>
     </section>
-  );
-}
-
-function MobileShowcase({ products, teasers }: { products: CardProduct[]; teasers: number }) {
-  const single = products.length + teasers <= 1;
-  const item = single ? 'w-full' : 'w-[74vw] max-w-[320px]';
-  return (
-    <div className={`no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 md:hidden [scroll-padding-left:1.25rem] ${single ? 'justify-center' : ''}`}>
-      {products.map((p, i) => {
-        const img = p.images[0];
-        const priced = p.variants.filter((v) => v.price > 0);
-        const minPrice = priced.length ? Math.min(...priced.map((v) => v.price)) : (p.price || null);
-        return (
-          <Link key={p.id} href={`/urun/${p.slug}`} className={`group shrink-0 snap-start text-center ${item}`}>
-            <div className="relative mx-auto flex aspect-[4/5] items-end justify-center">
-              <div aria-hidden className="absolute inset-x-[14%] bottom-[3%] h-[7%] rounded-[50%] bg-ink/25 blur-md" />
-              {img ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={img} alt={p.name} loading="lazy" decoding="async" width={572} height={1400} className="relative h-[94%] w-auto object-contain" />
-              ) : (
-                <div className="relative w-[42%] pb-[4%]"><Can accent={p.accent} /></div>
-              )}
-            </div>
-            <h3 className="display mt-5 text-[2.1rem] leading-[0.95]">{p.name}</h3>
-            {(i === 0 ? 'İlk çıkan bu. İlk tükenen de bu olacak.' : p.tagline) && (
-              <p className="mx-auto mt-2 max-w-[26ch] text-sm text-ink/65">{i === 0 ? 'İlk çıkan bu. İlk tükenen de bu olacak.' : p.tagline}</p>
-            )}
-            {minPrice != null && <p className="mt-2 font-mono text-[13px]">{priced.length > 1 ? `${money(minPrice)}'den` : money(minPrice)}</p>}
-            <span className="sub mt-4 inline-flex min-h-[44px] items-center gap-2 border-b border-ink/40 text-sm">İNCELE <IconArrow /></span>
-          </Link>
-        );
-      })}
-      {Array.from({ length: teasers }).map((_, k) => (
-        <div key={`t${k}`} className={`shrink-0 snap-start text-center ${item}`} aria-hidden>
-          <div className="relative mx-auto flex aspect-[4/5] items-center justify-center">
-            <div className="w-[34%] opacity-[0.12]"><Can label={null} /></div>
-            <span className="gothic absolute text-[7rem] text-ink/10">?</span>
-          </div>
-          <p className="display mt-5 text-[2.1rem] leading-[0.95] text-ink/35">{TEASER_TITLES[products.length + k] ?? 'USLANMADIK.'}</p>
-          <p className="label mt-3 text-ink/45">YAKINDA</p>
-        </div>
-      ))}
-      <div className="w-1 shrink-0" />
-    </div>
   );
 }
 
@@ -148,7 +95,7 @@ export function FirstRunSection({ planned }: { planned: number; produced?: numbe
   const fmt = (n: number) => n.toLocaleString('tr-TR');
   return (
     <section id="ilk-22000" className="grain basalt relative overflow-hidden text-bone">
-      <div className="container-x relative py-16 md:py-32">
+      <div className="container-x relative py-24 md:py-32">
         {/* üst künye */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-bone/15 pb-4">
           <SectionTag className="text-silver">LANSMAN KAMPANYASI</SectionTag>
@@ -195,10 +142,10 @@ export function FirstRunSection({ planned }: { planned: number; produced?: numbe
 }
 
 /* ---------- Manifesto — editoryal dergi sayfası ---------- */
-export function ManifestoSection({ paragraphs, mobileIntro }: { paragraphs: string[]; mobileIntro?: string | null }) {
+export function ManifestoSection({ paragraphs }: { paragraphs: string[] }) {
   const [lead, second] = paragraphs;
   return (
-    <section className="grain relative overflow-hidden bg-bone py-16 text-ink md:py-28">
+    <section className="grain relative overflow-hidden bg-bone py-20 text-ink md:py-28">
       <div className="container-x">
         {/* künye */}
         <div className="flex items-center justify-between gap-4 border-b border-ink pb-3">
@@ -208,13 +155,11 @@ export function ManifestoSection({ paragraphs, mobileIntro }: { paragraphs: stri
         </div>
         <EngravedRule className="mt-1 h-3 w-full text-ink/70" />
 
-        <div className="mt-10 grid gap-8 md:mt-12 md:gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* sol: pull quote */}
           <div className="lg:col-span-7">
             <p className="gothic text-3xl text-nazar md:text-4xl">Manifesto</p>
             <SplitHeading lines={['DÜNYA', 'YETERİNCE', 'NORMAL.']} className="display mt-4 text-[clamp(3.6rem,10vw,10.5rem)]" />
-            {/* Hero açıklaması mobilde burada (masaüstünde hero'da kalır) */}
-            {mobileIntro && <p className="mt-6 max-w-[26ch] border-l-2 border-nazar pl-4 text-lg leading-snug text-ink/80 md:hidden">{mobileIntro}</p>}
           </div>
           {/* sağ: madalyon + giriş */}
           <div className="flex flex-col justify-end lg:col-span-5">
@@ -228,7 +173,7 @@ export function ManifestoSection({ paragraphs, mobileIntro }: { paragraphs: stri
         </div>
 
         {/* asimetrik ikinci sıra */}
-        <div className="mt-12 grid gap-px border-y border-ink bg-ink/15 md:mt-16 md:grid-cols-12">
+        <div className="mt-16 grid gap-px border-y border-ink bg-ink/15 md:grid-cols-12">
           <div className="bg-bone p-6 md:col-span-5 md:p-8">
             <p className="label opacity-60">— İKİNCİ PARAGRAF</p>
             {second && <p className="mt-4 text-[15px] leading-relaxed opacity-85">{second}</p>}
@@ -236,9 +181,9 @@ export function ManifestoSection({ paragraphs, mobileIntro }: { paragraphs: stri
           </div>
           <div className="grid gap-px bg-ink/15 sm:grid-cols-3 md:col-span-7">
             {[['01', 'Adımız kötü.', 'Niyetimiz iyi.'], ['02', 'Reklamımız saçma.', 'Hesabımız ciddi.'], ['03', 'Kutumuz ağır.', 'İçimiz hafif.']].map(([n, a, b], i) => (
-              <Reveal key={n} delay={i * 0.06} className="flex flex-col justify-between bg-bone p-6 max-sm:flex-row max-sm:items-baseline max-sm:justify-start max-sm:gap-5 max-sm:py-5 md:min-h-[300px]">
+              <Reveal key={n} delay={i * 0.06} className="flex flex-col justify-between bg-bone p-6 md:min-h-[300px]">
                 <p className="label text-nazar">N° {n}</p>
-                <p className="display mt-10 max-sm:mt-0 text-[1.8rem] leading-[0.95] xl:text-[2.2rem]">{a}<br /><span className="text-ink/45">{b}</span></p>
+                <p className="display mt-10 text-[1.8rem] leading-[0.95] xl:text-[2.2rem]">{a}<br /><span className="text-ink/45">{b}</span></p>
               </Reveal>
             ))}
           </div>
@@ -257,9 +202,9 @@ const DROP_PREVIEW: [string, string][] = [
 ];
 export function ShopSection({ products }: { products: CardProduct[] }) {
   return (
-    <section className="basalt relative overflow-hidden py-16 md:py-32">
+    <section className="basalt relative overflow-hidden py-24 md:py-32">
       <div className="container-x">
-        <div className="mb-10 grid gap-6 md:mb-14 md:gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mb-14 grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <SectionTag n="04" className="mb-6 text-silver">ZIKKIM DÜKKANI · DROP 001</SectionTag>
             <SplitHeading lines={['MERCH DEĞİL.', 'ÜNİFORMA.']} className="display text-[clamp(3.2rem,9vw,9.5rem)]" />
@@ -267,11 +212,11 @@ export function ShopSection({ products }: { products: CardProduct[] }) {
           <p className="text-silver lg:col-span-4">Promosyon tişörtü değil; bağımsız bir sokak markasının ilk koleksiyonu. Ürünler, adetler ve fiyatlar üretim planı kesinleşince açıklanır.</p>
         </div>
         {products.length ? (
-          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 [scroll-padding-left:1.25rem] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-4 sm:gap-y-12 sm:overflow-visible sm:px-0 lg:grid-cols-4">{products.slice(0, 4).map((p, i) => <div key={p.id} className="w-[72vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none"><ProductCard p={p} index={i} /></div>)}</div>
+          <div className="grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">{products.slice(0, 4).map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}</div>
         ) : (
-          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-px overflow-x-auto bg-silver/15 px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+          <div className="grid gap-px bg-silver/15 sm:grid-cols-2 lg:grid-cols-4">
             {DROP_PREVIEW.map(([t, d], i) => (
-              <Reveal key={t} delay={i * 0.06} className="group relative flex aspect-[4/5] w-[72vw] max-w-[300px] shrink-0 snap-start flex-col sm:w-auto sm:max-w-none justify-between overflow-hidden bg-ink p-6 transition-colors duration-500 hover:bg-coal">
+              <Reveal key={t} delay={i * 0.06} className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden bg-ink p-6 transition-colors duration-500 hover:bg-coal">
                 <div className="flex items-start justify-between">
                   <span className="label text-silver">DROP 001 / {String(i + 1).padStart(2, '0')}</span>
                   <span className="label text-silver">ZK-DRP-00{i + 1}</span>
@@ -286,7 +231,7 @@ export function ShopSection({ products }: { products: CardProduct[] }) {
             ))}
           </div>
         )}
-        <div className="mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:flex-wrap">
+        <div className="mt-12 flex flex-wrap gap-3">
           <Link href="/dukkan" className="btn btn-light"><span>DÜKKANA GİR</span></Link>
           <Link href="/cemiyet" className="btn btn-ghost"><span>İLK DROP&apos;TAN HABERDAR OL</span></Link>
         </div>
@@ -300,7 +245,7 @@ export function CemiyetSection() {
   const { user } = useSite();
   const reduce = useReducedMotion();
   return (
-    <section className="grain relative overflow-hidden bg-cobalt py-16 text-paper md:py-32">
+    <section className="grain relative overflow-hidden bg-cobalt py-24 text-paper md:py-32">
       <div aria-hidden className="cini-pattern pointer-events-none absolute inset-0 opacity-[0.22]" />
       <div className="container-x relative grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
@@ -364,9 +309,9 @@ export function TvTestCard() {
 
 export function TvSection({ videos }: { videos: VideoItem[] }) {
   return (
-    <section className="relative bg-ink py-16 md:py-32">
+    <section className="relative bg-ink py-24 md:py-32">
       <div className="container-x">
-        <div className="mb-10 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between">
+        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <SectionTag n="06" className="mb-6 text-silver">ZIKKIM TV · KANAL 01</SectionTag>
             <SplitHeading lines={['BU REKLAMI', 'İÇEMEZSİN.']} className="display text-[clamp(3.2rem,8.6vw,9rem)]" />
@@ -399,7 +344,7 @@ export function TvSection({ videos }: { videos: VideoItem[] }) {
 /* ---------- Satış noktaları ---------- */
 export function StoresSection({ count, cities }: { count: number; cities: number }) {
   return (
-    <section className="relative overflow-hidden bg-bone py-16 text-ink md:py-32">
+    <section className="relative overflow-hidden bg-bone py-24 text-ink md:py-32">
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <SectionTag n="07" className="mb-6">SATIŞ NOKTALARI</SectionTag>
@@ -430,7 +375,7 @@ export function StoresSection({ count, cities }: { count: number; cities: number
 /* ---------- Distribütör ---------- */
 export function DistributorSection() {
   return (
-    <section className="basalt relative py-16 md:py-32">
+    <section className="basalt relative py-24 md:py-32">
       <div className="container-x grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionTag n="08" className="mb-6 text-silver">TOPTAN / DİSTRİBÜTÖR</SectionTag>
@@ -454,7 +399,7 @@ export function NewsletterSection() {
   const [state, action] = useActionState(subscribeNewsletter, null);
   const [focused, setFocused] = useState(false);
   return (
-    <section className="relative overflow-hidden border-t border-bone/10 bg-coal py-16 md:py-28">
+    <section className="relative overflow-hidden border-t border-bone/10 bg-coal py-24 md:py-28">
       <div className="container-x">
         <SectionTag n="09" className="mb-6 text-silver">E-POSTA</SectionTag>
         <SplitHeading lines={['GEREKSİZ AMA', 'EĞLENCELİ MAİLLER.']} className="display text-[clamp(2.6rem,7vw,7.5rem)]" />

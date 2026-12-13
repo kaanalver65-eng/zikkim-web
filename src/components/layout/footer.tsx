@@ -50,12 +50,12 @@ export function Footer() {
       </div>
 
       <div className="container-x pt-14">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-y-12 lg:grid-cols-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4 lg:grid-cols-12">
           {cols.map((c, i) => (
             <div key={c.title} className="lg:col-span-2">
-              <p className="label mb-2 text-silver md:mb-5">N° {String(i + 1).padStart(2, '0')} · {c.title}</p>
-              <ul className="space-y-0 md:space-y-2.5">
-                {c.links.map(([l, h]) => <li key={h}><Link href={h} className="link-u inline-flex min-h-[44px] items-center text-[15px] leading-tight text-bone/85 transition-colors hover:text-bone md:inline md:min-h-0">{l}</Link></li>)}
+              <p className="label mb-5 text-silver">N° {String(i + 1).padStart(2, '0')} · {c.title}</p>
+              <ul className="space-y-2.5">
+                {c.links.map(([l, h]) => <li key={h}><Link href={h} className="link-u text-[15px] text-bone/85 transition-colors hover:text-bone">{l}</Link></li>)}
               </ul>
             </div>
           ))}
@@ -67,7 +67,7 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {socials.map(([l, h]) => (
                 <li key={l}>{h
-                  ? <a href={h} target="_blank" rel="noopener noreferrer" className="link-u sub inline-flex min-h-[44px] items-center text-[15px] text-bone/85 hover:text-bone md:inline md:min-h-0">{l}</a>
+                  ? <a href={h} target="_blank" rel="noopener noreferrer" className="link-u sub text-[15px] text-bone/85 hover:text-bone">{l}</a>
                   : <span className="sub text-[15px] text-bone/35" title="Hesap bağlantısı henüz eklenmedi">{l}</span>}
                 </li>
               ))}
@@ -81,9 +81,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-bone/15 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-xs text-silver md:flex-row md:items-center md:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-bone/15 py-6 text-xs text-silver md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {general.companyLegalName || 'ZIKKIM'}. Bütün hakları, haksızlıkları ve zıkkımları saklıdır.</p>
-          <div className="flex flex-wrap gap-5 max-md:[&>*]:inline-flex max-md:[&>*]:min-h-[44px] max-md:[&>*]:items-center"><OpenConsentButton className="underline hover:text-bone" /><Link href="/admin" className="hover:text-bone" prefetch={false}>Yönetim</Link></div>
+          <div className="flex flex-wrap gap-5"><OpenConsentButton className="underline hover:text-bone" /><Link href="/admin" className="hover:text-bone" prefetch={false}>Yönetim</Link></div>
         </div>
       </div>
     </footer>
