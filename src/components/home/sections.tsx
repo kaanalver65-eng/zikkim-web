@@ -151,7 +151,7 @@ export function FirstRunSection({ planned, produced, remaining, showCounts }: { 
                     <Field label="Kaç kutu?" name="quantity" type="number" min={1} max={240} defaultValue={6} />
                   </div>
                   <ConsentBoxes errors={state?.errors} marketingLabel="ZIKKIM duyurularının e-posta ile gönderilmesi için" />
-                  <Submit className="btn btn-dark w-full">İLK ZIKKIM&apos;A KATIL</Submit>
+                  <Submit className="btn btn-dark w-full">İLK İÇENLERDEN OL</Submit>
                   <FormMessage state={state} />
                 </form>
               )}

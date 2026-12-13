@@ -32,7 +32,7 @@ export function CartDrawer() {
               <div className="flex flex-1 flex-col justify-center px-6">
                 <p className="display text-6xl">MAĞAZA HENÜZ KAPALI.</p>
                 <p className="mt-4 text-ink/70">Sepet var, kasa yok. İlk ZIKKIM satışa çıktığında ilk haber alanlardan ol.</p>
-                <Link href="/#ilk-22000" onClick={() => setOpen(false)} className="btn btn-dark mt-8 self-start"><span>İLK ZIKKIM&apos;A KATIL</span></Link>
+                <Link href="/#ilk-22000" onClick={() => setOpen(false)} className="btn btn-dark mt-8 self-start"><span>İLK İÇENLERDEN OL</span></Link>
               </div>
             ) : lines.length === 0 ? (
               <div className="flex flex-1 flex-col justify-center px-6">

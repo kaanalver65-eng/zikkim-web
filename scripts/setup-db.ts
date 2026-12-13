@@ -13,6 +13,8 @@ async function main() {
     const h = schema.heroSlides;
     await db.update(h).set({ secondaryLabel: 'İLK İÇENLERDEN OL' })
       .where(and(eq(h.title, 'BİR GÜN HEPİMİZ ZIKKIM İÇECEĞİZ.'), eq(h.secondaryLabel, "İLK ZIKKIM'A KATIL")));
+    await db.update(h).set({ primaryLabel: 'İLK İÇENLERDEN OL' })
+      .where(and(eq(h.title, 'ADIMIZ KÖTÜ. | NİYETİMİZ İYİ.'), eq(h.primaryLabel, "İLK ZIKKIM'A KATIL")));
   }
   await close();
   execSync('npx tsx scripts/seed.ts', { stdio: 'inherit' });

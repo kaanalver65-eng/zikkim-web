@@ -93,7 +93,7 @@ async function main() {
       eyebrow: 'PROTOTİP · İLK ÜRETİM PLANLANIYOR',
       title: 'ADIMIZ KÖTÜ. | NİYETİMİZ İYİ.',
       subtitle: 'Yıllarca bedavaya söylediniz. Biz kutusunu yapıyoruz.',
-      primaryLabel: "İLK ZIKKIM'A KATIL", primaryHref: '/#ilk-22000',
+      primaryLabel: 'İLK İÇENLERDEN OL', primaryHref: '/#ilk-22000',
       secondaryLabel: 'MANİFESTO', secondaryHref: '/manifesto',
       mediaType: 'image', mediaUrl: '/media-static/hero/zk-hero-02-desktop.jpg', mobileMediaUrl: '/media-static/hero/zk-hero-02-mobile.jpg', sort: 1, active: true,
     });
