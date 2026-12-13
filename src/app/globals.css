@@ -33,14 +33,24 @@
   --header-h: 68px;
   --ann-h: 34px;
   --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+/* Mobil: kompakt duyuru bandı + header (masaüstü değerleri değişmez) */
+@media (max-width: 767px) {
+  :root { --header-h: 60px; --ann-h: 30px; }
 }
 
 /* Açık (kemik) zeminlerde vurgu ve hata renkleri koyulaşır → kontrast korunur */
 .bg-bone, .bg-paper, .surface-light { --accent: var(--zk-red); --error: 150 52 22; }
 .bg-ink, .bg-coal, .surface-dark { --accent: var(--zk-nazar-soft); --error: 236 164 132; }
 .bg-nazar, .bg-cobalt, .bg-nazar { --accent: var(--zk-bone); --error: 255 205 180; }
+/* Yalnızca mobilde açık zemine geçen bölümler */
+@media (max-width: 767px) { .surface-light-mobile { --accent: var(--zk-red); --error: 150 52 22; } }
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* yatay taşma koruması — clip, sticky header'ı bozmaz */
+html, body { overflow-x: clip; }
 body { @apply bg-ink font-sans text-bone antialiased; font-feature-settings: 'ss01'; text-rendering: optimizeLegibility; }
 ::selection { background: rgb(var(--zk-red)); color: rgb(var(--zk-white)); }
 img { -webkit-user-drag: none; }
@@ -53,6 +63,9 @@ img { -webkit-user-drag: none; }
   .label { @apply font-mono text-[11px] uppercase tracking-[0.14em]; }
   .gothic { @apply font-gothic font-bold normal-case tracking-normal; }
   .container-x { @apply mx-auto w-full max-w-[1680px] px-5 sm:px-8 lg:px-12; }
+  @media (max-width: 639px) {
+    .container-x { padding-left: max(1.25rem, var(--safe-l)); padding-right: max(1.25rem, var(--safe-r)); }
+  }
   .rule { @apply border-t; border-color: color-mix(in srgb, currentColor 15%, transparent); }
 
   /* ---------- Butonlar ---------- */

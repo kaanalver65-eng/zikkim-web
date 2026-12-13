@@ -4,6 +4,7 @@ import { and, asc, eq } from 'drizzle-orm';
 import { getSettings } from '@/lib/settings';
 import { listProducts } from '@/lib/catalog';
 import { Hero } from '@/components/home/hero';
+import { heroDiscoverLink } from '@/lib/hero-cta';
 import {
   CollectionSection, FirstRunSection, ShopSection, CemiyetSection, TvSection, ManifestoSection,
   StoresSection, DistributorSection, NewsletterSection, SloganBand,
@@ -28,12 +29,12 @@ export default async function HomePage() {
 
   const render: Record<HomeSectionId, React.ReactNode> = {
     hero: <Hero slides={heroSlides} />,
-    collection: <><CollectionSection products={beverages} /><SloganBand items={['KÖTÜ BİR İSİM. İYİ BİR İÇECEK.', 'ANNEN HAKLIYMIŞ.', 'NORMAL OLMAK SUSATIR.']} /></>,
+    collection: <><CollectionSection products={beverages} discover={heroDiscoverLink(heroSlides[0])} /><SloganBand items={['KÖTÜ BİR İSİM. İYİ BİR İÇECEK.', 'ANNEN HAKLIYMIŞ.', 'NORMAL OLMAK SUSATIR.']} /></>,
     'first-run': <FirstRunSection {...s.firstRun} />,
     shop: <ShopSection products={merch} />,
     cemiyet: <CemiyetSection />,
     tv: <TvSection videos={videos} />,
-    manifesto: <ManifestoSection paragraphs={s.copy.manifesto} />,
+    manifesto: <ManifestoSection paragraphs={s.copy.manifesto} mobileIntro={heroSlides[0]?.subtitle ?? s.copy.heroSubtitle} />,
     stores: <StoresSection count={stores.length} cities={new Set(stores.map((x) => x.city)).size} />,
     distributor: <><SloganBand tone="nazar" items={['İÇİLECEK BAŞKA NE KALDI?', 'SIRADANLIĞA KARŞI KUTULU DİRENİŞ.']} /><DistributorSection /></>,
     newsletter: <NewsletterSection />,

@@ -67,7 +67,8 @@ export function Header({ nav }: { nav: NavData }) {
       <a href="#icerik" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:bg-bone focus:p-3 focus:text-ink">İçeriğe geç</a>
       <div className={`sticky top-0 z-50 transition-transform duration-500 ${hidden ? '-translate-y-full' : 'translate-y-0'}`} onMouseLeave={scheduleClose}>
         <AnnouncementBar />
-        <header className={`relative transition-colors duration-500 ${solid ? 'border-b border-bone/10 bg-ink/95 backdrop-blur-md' : 'border-b border-transparent bg-gradient-to-b from-black/70 to-transparent'}`}>
+        {/* Mobil (<768): transparan, çizgisiz, efektsiz; kaydırınca düz siyah. Masaüstü davranışı aynen korunur. */}
+        <header className={`relative transition-colors duration-500 md:border-b ${solid ? 'bg-ink md:border-bone/10 md:bg-ink/95 md:backdrop-blur-md' : 'bg-transparent md:border-transparent md:bg-gradient-to-b md:from-black/70 md:to-transparent'}`}>
           <div className="container-x grid h-[var(--header-h)] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
             {/* Sol */}
             <nav className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-8" aria-label="Ana menü">
@@ -75,11 +76,11 @@ export function Header({ nav }: { nav: NavData }) {
               <NavTrigger label="ZIKKIM DÜKKANI" href="/dukkan" active={menu === 'dukkan'} onEnter={() => open('dukkan')} onToggle={() => setMenu(menu === 'dukkan' ? null : 'dukkan')} />
               {SHOW_STORE_LOCATOR_IN_NAV && <NavLink href="/satis-noktalari" onEnter={() => open(null)}>SATIŞ NOKTALARI</NavLink>}
             </nav>
-            <button className="-ml-2 p-2 lg:hidden" onClick={() => setMobile(true)} aria-label="Menüyü aç"><IconMenu className="h-6 w-6" /></button>
+            <button className="-ml-2.5 grid h-11 w-11 place-items-center lg:hidden" onClick={() => setMobile(true)} aria-label="Menüyü aç" aria-expanded={mobile}><IconMenu className="h-[22px] w-[22px]" /></button>
 
             {/* Orta */}
             <Link href="/" aria-label="ZIKKIM ana sayfa" className="justify-self-center" onMouseEnter={() => open(null)}>
-              <Logo className="h-7 w-[118px] text-bone transition-opacity hover:opacity-80 sm:h-8 sm:w-[134px] lg:h-10 lg:w-[168px]" />
+              <Logo className="h-[30px] w-[120px] text-bone transition-opacity hover:opacity-80 sm:h-8 sm:w-[134px] lg:h-10 lg:w-[168px]" />
             </Link>
 
             {/* Sağ */}
@@ -87,14 +88,15 @@ export function Header({ nav }: { nav: NavData }) {
               <NavLink href="/cemiyet" className="hidden lg:inline-flex" onEnter={() => open(null)}>ZIKKIM CEMİYETİ</NavLink>
               <NavLink href="/hakkimizda" className="hidden xl:inline-flex" onEnter={() => open(null)}>HAKKIMIZDA</NavLink>
               <div className="flex items-center">
-                <button onClick={() => setSearch(true)} className="p-2 transition-colors hover:text-accent" aria-label="Ara"><IconSearch /></button>
-                <Link href="/hesabim" className="hidden p-2 transition-colors hover:text-accent sm:block" aria-label="Hesabım"><IconUser /></Link>
-                <button onClick={() => setCartOpen(true)} className="relative -mr-2 p-2 transition-colors hover:text-accent" aria-label={`Sepet, ${count} ürün`}>
-                  <IconBag />
+                {/* Arama ve hesap mobilde menünün içinde */}
+                <button onClick={() => setSearch(true)} className="p-2 transition-colors hover:text-accent max-md:hidden" aria-label="Ara"><IconSearch /></button>
+                <Link href="/hesabim" className="hidden p-2 transition-colors hover:text-accent md:block" aria-label="Hesabım"><IconUser /></Link>
+                <button onClick={() => setCartOpen(true)} className="relative -mr-2 p-2 transition-colors hover:text-accent max-md:-mr-2.5 max-md:grid max-md:h-11 max-md:w-11 max-md:place-items-center max-md:p-0" aria-label={`Sepet, ${count} ürün`}>
+                  <IconBag className="h-5 w-5 max-md:h-[22px] max-md:w-[22px]" />
                   <AnimatePresence>
                     {count > 0 && (
                       <motion.span key={count} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
-                        className="absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center bg-nazar px-1 font-mono text-[10px] text-paper">
+                        className="absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center bg-nazar px-1 font-mono text-[10px] text-paper max-md:right-0.5 max-md:top-1">
                         {count}
                       </motion.span>
                     )}
@@ -124,7 +126,7 @@ export function Header({ nav }: { nav: NavData }) {
       </div>
       <AnimatePresence>{menu && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 hidden bg-black/60 lg:block" onClick={() => setMenu(null)} />}</AnimatePresence>
 
-      <MobileMenu open={mobile} onClose={() => setMobile(false)} nav={nav} />
+      <MobileMenu open={mobile} onClose={() => setMobile(false)} nav={nav} onSearch={() => { setMobile(false); setSearch(true); }} />
       <SearchOverlay open={search} onClose={() => setSearch(false)} />
     </>
   );
@@ -220,8 +222,10 @@ function ShopMega({ nav }: { nav: NavData }) {
   );
 }
 
-function MobileMenu({ open, onClose, nav }: { open: boolean; onClose: () => void; nav: NavData }) {
+function MobileMenu({ open, onClose, nav, onSearch }: { open: boolean; onClose: () => void; nav: NavData; onSearch: () => void }) {
   const { social } = useSite();
+  const router = useRouter();
+  const [q, setQ] = useState('');
   const [sub, setSub] = useState<string | null>(null);
   const links: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
     { label: 'İÇECEKLER', href: '/icecekler', children: [{ label: 'Tüm içecekler', href: '/icecekler' }, ...nav.beverages.map((c) => ({ label: c.name, href: `/icecekler/${c.slug}` }))] },
@@ -237,25 +241,33 @@ function MobileMenu({ open, onClose, nav }: { open: boolean; onClose: () => void
         <motion.div className="fixed inset-0 z-[60] flex flex-col bg-ink lg:hidden" role="dialog" aria-modal="true" aria-label="Menü"
           initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.5, ease }}>
           <div className="container-x flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-bone/10">
-            <button onClick={onClose} className="-ml-2 p-2" aria-label="Menüyü kapat"><IconClose className="h-6 w-6" /></button>
-            <Logo className="h-7 w-[118px] text-bone" />
-            <Link href="/hesabim" className="-mr-2 p-2" aria-label="Hesabım"><IconUser /></Link>
+            <button onClick={onClose} className="-ml-2.5 grid h-11 w-11 place-items-center" aria-label="Menüyü kapat"><IconClose className="h-[22px] w-[22px]" /></button>
+            <Logo className="h-[30px] w-[120px] text-bone" />
+            <Link href="/hesabim" className="-mr-2.5 grid h-11 w-11 place-items-center" aria-label="Hesabım"><IconUser className="h-[22px] w-[22px]" /></Link>
           </div>
-          <nav className="container-x flex-1 overflow-y-auto py-6">
+          <nav className="container-x flex-1 overflow-y-auto py-5" aria-label="Mobil menü">
+            {/* Arama — mobilde header yerine burada */}
+            <form role="search" className="mb-4 flex items-center gap-3 border-b border-bone/25 pb-2 focus-within:border-nazar-soft"
+              onSubmit={(e) => { e.preventDefault(); const t = q.trim(); if (t) { onClose(); router.push(`/arama?q=${encodeURIComponent(t)}`); } else onSearch(); }}>
+              <IconSearch className="h-5 w-5 shrink-0 text-silver" />
+              <label htmlFor="mm-search" className="sr-only">Sitede ara</label>
+              <input id="mm-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="ARA" enterKeyHint="search"
+                className="h-11 w-full min-w-0 bg-transparent font-condensed text-lg font-semibold uppercase tracking-[0.1em] outline-none placeholder:text-bone/35" />
+            </form>
             <ul>
               {links.map((l, i) => (
                 <motion.li key={l.label} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease }} className="border-b border-bone/10">
                   {l.children ? (
                     <>
                       <button className="flex w-full items-center justify-between py-4 text-left" onClick={() => setSub(sub === l.label ? null : l.label)} aria-expanded={sub === l.label}>
-                        <span className="display text-[13vw] leading-none xs:text-5xl">{l.label}</span>
+                        <span className="display text-[clamp(2.1rem,10.5vw,3rem)] leading-none">{l.label}</span>
                         <span className={`text-3xl font-light text-nazar-soft transition-transform ${sub === l.label ? 'rotate-45' : ''}`}>+</span>
                       </button>
                       <AnimatePresence>
                         {sub === l.label && (
                           <motion.ul initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden">
                             {l.children.map((c) => (
-                              <li key={c.href}><Link href={c.href} className="block py-2 pl-1 font-display text-2xl uppercase text-bone/70">{c.label}</Link></li>
+                              <li key={c.href}><Link href={c.href} className="flex min-h-[44px] items-center pl-1 font-display text-2xl uppercase text-bone/70">{c.label}</Link></li>
                             ))}
                             <li className="h-4" />
                           </motion.ul>
@@ -263,13 +275,13 @@ function MobileMenu({ open, onClose, nav }: { open: boolean; onClose: () => void
                       </AnimatePresence>
                     </>
                   ) : (
-                    <Link href={l.href} className="block py-4 display text-[13vw] leading-none xs:text-5xl">{l.label}</Link>
+                    <Link href={l.href} className="display block py-4 text-[clamp(2.1rem,10.5vw,3rem)] leading-none">{l.label}</Link>
                   )}
                 </motion.li>
               ))}
             </ul>
           </nav>
-          <div className="container-x flex shrink-0 flex-wrap gap-x-6 gap-y-2 border-t border-bone/10 py-5 label text-silver">
+          <div className="container-x flex shrink-0 flex-wrap gap-x-6 gap-y-1 border-t border-bone/10 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] label text-silver [&>a]:inline-flex [&>a]:min-h-[44px] [&>a]:items-center">
             <Link href="/hesabim">Hesabım</Link><Link href="/sss">SSS</Link><Link href="/iletisim">İletişim</Link>
             {Object.entries(social).filter(([, v]) => v).map(([k, v]) => <a key={k} href={v} target="_blank" rel="noreferrer">{k}</a>)}
           </div>
