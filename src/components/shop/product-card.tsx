@@ -41,9 +41,17 @@ export function ProductCard({ p, index = 0, tone = 'dark' }: { p: CardProduct; i
         <GothicCorner className="absolute bottom-2 right-2 z-10 h-7 w-7 rotate-180 text-silver/40" />
         <span className="label absolute left-10 top-4 z-10 text-silver">N° {String(index + 1).padStart(2, '0')}</span>
         {p.isPrototype && <span className="label absolute right-4 top-4 z-10 border border-bone/40 bg-ink/40 px-2 py-1 text-bone">PROTOTİP</span>}
-        {img ? (
+        {img && !isBev ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={img} alt={p.name} loading="lazy" decoding="async" className="relative h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+        ) : img ? (
+          /* İçecek görseli: şeffaf zeminli kutu, kartın kendi zemini üzerinde çizim kutuyla aynı yerde */
+          <div className="absolute inset-0 flex items-center justify-center p-10">
+            <div className="w-[32%] transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:-translate-y-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={img} alt={p.name} loading="lazy" decoding="async" className="h-auto w-full drop-shadow-[0_18px_24px_rgba(0,0,0,0.55)]" />
+            </div>
+          </div>
         ) : (
           <div className="absolute inset-0 flex items-center justify-center p-10">
             <div className="w-[32%] transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:-translate-y-3">
