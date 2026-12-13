@@ -95,7 +95,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     { id: 'distributor', enabled: true },
     { id: 'newsletter', enabled: true },
   ],
-  firstRun: { planned: 22000, produced: null, remaining: null, showCounts: false },
+  firstRun: { planned: 300000, produced: null, remaining: null, showCounts: false },
   shipping: { flatRate: 9900, freeOver: 75000, carrierName: '', estimate: '2–4 iş günü' },
   copy: {
     heroTitle: 'BİR GÜN HEPİMİZ ZIKKIM İÇECEĞİZ.',
