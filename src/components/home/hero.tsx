@@ -67,7 +67,7 @@ export function Hero({ slides }: { slides: Slide[] }) {
 
   return (
     <section ref={ref}
-      className="relative -mt-[calc(var(--ann-h)+var(--header-h))] h-[clamp(520px,74svh,720px)] overflow-hidden bg-ink md:h-[min(100svh,calc(41.67vw+var(--header-h)+var(--ann-h)+120px))] md:min-h-[680px]"
+      className="relative -mt-[calc(var(--ann-h)+var(--header-h))] h-[100svh] min-h-[620px] overflow-hidden bg-ink md:h-[min(100svh,calc(41.67vw+var(--header-h)+var(--ann-h)+120px))] md:min-h-[680px]"
       aria-roledescription="carousel" aria-label="Kampanya"
       onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
       onFocusCapture={() => setHold(true)} onBlurCapture={() => setHold(false)}
@@ -89,15 +89,15 @@ export function Hero({ slides }: { slides: Slide[] }) {
       <div className="grain pointer-events-none absolute inset-0" />
 
       {/* Metin — HTML/CSS, görsele gömülü değil */}
-      <div className="container-x relative z-10 flex h-full flex-col justify-end pb-28 pt-40 max-[370px]:pb-[4.75rem] max-[370px]:pt-28 md:justify-center md:pb-10 md:pt-[calc(var(--header-h)+var(--ann-h)+24px)]">
+      <div className="container-x relative z-10 flex h-full flex-col justify-end pb-28 pt-40 md:justify-center md:pb-10 md:pt-[calc(var(--header-h)+var(--ann-h)+24px)]">
         <AnimatePresence mode="wait">
           <motion.div key={s.id} exit={{ opacity: 0, y: reduce ? 0 : -12 }} transition={{ duration: 0.35 }} className="max-w-[min(100%,1100px)]">
             {s.eyebrow && (
-              <motion.p className="label mb-6 max-[370px]:mb-3 flex items-center gap-3 text-bone/80" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
+              <motion.p className="label mb-6 flex items-center gap-3 text-bone/80" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
                 {s.eyebrow}
               </motion.p>
             )}
-            <h1 className="display text-[clamp(2.9rem,7.2vw,7.6rem)] !leading-[0.9] max-[370px]:text-[clamp(2.2rem,11vw,2.9rem)]" aria-label={s.title}>
+            <h1 className="display text-[clamp(2.9rem,7.2vw,7.6rem)] !leading-[0.9]" aria-label={s.title}>
               {lines.map((l, k) => (
                 <span key={k} className="-mb-[0.18em] -mt-[0.3em] block overflow-hidden pb-[0.18em] pt-[0.3em] md:whitespace-nowrap" aria-hidden>
                   <motion.span className="block" initial={{ y: reduce ? 0 : '104%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.1 + k * 0.09, ease }}>
@@ -107,11 +107,11 @@ export function Hero({ slides }: { slides: Slide[] }) {
               ))}
             </h1>
             {s.subtitle && (
-              <motion.p className="mt-7 max-[370px]:mt-4 max-[370px]:text-base max-w-md text-lg leading-snug text-bone/80 md:text-xl" initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.6 }}>
+              <motion.p className="mt-7 max-w-md text-lg leading-snug text-bone/80 md:text-xl" initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.6 }}>
                 {s.subtitle}
               </motion.p>
             )}
-            <motion.div className="mt-9 max-[370px]:mt-5 flex flex-col gap-3 max-[370px]:gap-2 xs:flex-row" initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.62, duration: 0.6 }}>
+            <motion.div className="mt-9 flex flex-col gap-3 xs:flex-row" initial={{ opacity: 0, y: reduce ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.62, duration: 0.6 }}>
               {s.primaryLabel && s.primaryHref && <Link href={s.primaryHref} className="btn btn-light"><span>{s.primaryLabel}</span></Link>}
               {s.secondaryLabel && s.secondaryHref && <Link href={s.secondaryHref} className="btn btn-ghost"><span>{s.secondaryLabel}</span></Link>}
             </motion.div>
