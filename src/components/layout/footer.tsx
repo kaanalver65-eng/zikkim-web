@@ -45,7 +45,7 @@ export function Footer() {
           <p className="label text-silver">BİR GÜN HEPİMİZ</p>
           <NazarEye className="h-6 w-6" />
         </div>
-        <Logo className="mt-6 aspect-[2.93/1] w-full text-bone" title="ZIKKIM" />
+        <Logo className="mt-6 aspect-[4.2/1] w-full text-bone" title="ZIKKIM" />
         <EngravedRule className="mt-8 h-3 w-full text-silver/50" />
       </div>
 
