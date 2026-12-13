@@ -38,6 +38,64 @@ async function main() {
         productId: tee.id, name: n, sku: `ZK-TEE-BLK-${n}`, price: 0, stock: 0, sort: i,
       })));
     }
+    // 13.12.2026: Siyah Oversize Hoodie (Giyim) — vitrinde, satışa kapalı, fiyat belirlenmedi. Yoksa eklenir.
+    const hoodieExists = await db.select({ id: pr.id }).from(pr).where(eq(pr.slug, 'siyah-oversize-hoodie'));
+    if (!hoodieExists.length) {
+      const cat = await db.select({ id: schema.categories.id }).from(schema.categories)
+        .where(and(eq(schema.categories.slug, 'giyim'), eq(schema.categories.type, 'merch')));
+      const [hoodie] = await db.insert(pr).values({
+        slug: 'siyah-oversize-hoodie', name: 'SİYAH OVERSIZE HOODIE', kind: 'merch', status: 'showcase', isDemo: false, isPrototype: false,
+        categoryId: cat[0]?.id ?? null, tagline: null, price: null,
+        description: 'Siyah oversize kapüşonlu sweatshirt, göğüste kemik rengi gotik ZIKKIM yazısı, kanguru cep. Bedenler: S, M, L, XL, XXL. Fiyat ve satış tarihi lansmanda açıklanacak.',
+        images: ['/media-static/products/zikkim-hoodie-siyah.webp'], accent: null, sort: 2,
+      }).returning();
+      await db.insert(schema.variants).values(['S', 'M', 'L', 'XL', 'XXL'].map((n, i) => ({
+        productId: hoodie.id, name: n, sku: `ZK-HOOD-BLK-${n}`, price: 0, stock: 0, sort: i,
+      })));
+    }
+    // 13.12.2026: Fildişi Oversize Tişört (Giyim) — vitrinde, satışa kapalı, fiyat belirlenmedi. Yoksa eklenir.
+    const ivoryExists = await db.select({ id: pr.id }).from(pr).where(eq(pr.slug, 'fildisi-oversize-tisort'));
+    if (!ivoryExists.length) {
+      const cat = await db.select({ id: schema.categories.id }).from(schema.categories)
+        .where(and(eq(schema.categories.slug, 'giyim'), eq(schema.categories.type, 'merch')));
+      const [ivory] = await db.insert(pr).values({
+        slug: 'fildisi-oversize-tisort', name: 'FİLDİŞİ OVERSIZE TİŞÖRT', kind: 'merch', status: 'showcase', isDemo: false, isPrototype: false,
+        categoryId: cat[0]?.id ?? null, tagline: null, price: null,
+        description: 'Fildişi oversize tişört, göğüste lacivert gotik ZIKKIM yazısı. Bedenler: S, M, L, XL, XXL. Fiyat ve satış tarihi lansmanda açıklanacak.',
+        images: ['/media-static/products/zikkim-tisort-fildisi.webp'], accent: null, sort: 1,
+      }).returning();
+      await db.insert(schema.variants).values(['S', 'M', 'L', 'XL', 'XXL'].map((n, i) => ({
+        productId: ivory.id, name: n, sku: `ZK-TEE-IVR-${n}`, price: 0, stock: 0, sort: i,
+      })));
+    }
+    // 13.12.2026: Vintage Siyah Şapka (Aksesuar) — vitrinde, satışa kapalı, fiyat belirlenmedi, tek beden. Yoksa eklenir.
+    const capExists = await db.select({ id: pr.id }).from(pr).where(eq(pr.slug, 'vintage-siyah-sapka'));
+    if (!capExists.length) {
+      const cat = await db.select({ id: schema.categories.id }).from(schema.categories)
+        .where(and(eq(schema.categories.slug, 'aksesuar'), eq(schema.categories.type, 'merch')));
+      const [cap] = await db.insert(pr).values({
+        slug: 'vintage-siyah-sapka', name: 'VİNTAGE SİYAH ŞAPKA', kind: 'merch', status: 'showcase', isDemo: false, isPrototype: false,
+        categoryId: cat[0]?.id ?? null, tagline: null, price: null,
+        description: 'Yıkanmış görünümlü siyah şapka, önde kemik rengi gotik ZIKKIM yazısı. Tek beden. Fiyat ve satış tarihi lansmanda açıklanacak.',
+        images: ['/media-static/products/zikkim-sapka-vintage-siyah.webp'], accent: null, sort: 4,
+      }).returning();
+      await db.insert(schema.variants).values([{ productId: cap.id, name: 'STANDART', sku: 'ZK-CAP-VBLK-STD', price: 0, stock: 0, sort: 0 }]);
+    }
+    // 13.12.2026: Siyah Coach Jacket (Giyim) — vitrinde, satışa kapalı, fiyat belirlenmedi. Yoksa eklenir.
+    const jacketExists = await db.select({ id: pr.id }).from(pr).where(eq(pr.slug, 'siyah-coach-jacket'));
+    if (!jacketExists.length) {
+      const cat = await db.select({ id: schema.categories.id }).from(schema.categories)
+        .where(and(eq(schema.categories.slug, 'giyim'), eq(schema.categories.type, 'merch')));
+      const [jacket] = await db.insert(pr).values({
+        slug: 'siyah-coach-jacket', name: 'SİYAH COACH JACKET', kind: 'merch', status: 'showcase', isDemo: false, isPrototype: false,
+        categoryId: cat[0]?.id ?? null, tagline: null, price: null,
+        description: 'Siyah çıtçıtlı coach ceket, göğüste kemik rengi gotik ZIKKIM yazısı. Bedenler: S, M, L, XL, XXL. Fiyat ve satış tarihi lansmanda açıklanacak.',
+        images: ['/media-static/products/zikkim-coach-jacket-siyah.webp'], accent: null, sort: 3,
+      }).returning();
+      await db.insert(schema.variants).values(['S', 'M', 'L', 'XL', 'XXL'].map((n, i) => ({
+        productId: jacket.id, name: n, sku: `ZK-COACH-BLK-${n}`, price: 0, stock: 0, sort: i,
+      })));
+    }
   }
   await close();
   execSync('npx tsx scripts/seed.ts', { stdio: 'inherit' });
