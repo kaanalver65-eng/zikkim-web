@@ -94,7 +94,7 @@ export function Hero({ slides }: { slides: Slide[] }) {
           <motion.div key={s.id} exit={{ opacity: 0, y: reduce ? 0 : -12 }} transition={{ duration: 0.35 }} className="max-w-[min(100%,1100px)]">
             {s.eyebrow && (
               <motion.p className="label mb-6 flex items-center gap-3 text-bone/80" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-                <span className="relative flex h-3 w-3 items-center justify-center rounded-full bg-nazar"><span className="h-1 w-1 rounded-full bg-paper" /></span>{s.eyebrow}
+                {s.eyebrow}
               </motion.p>
             )}
             <h1 className="display text-[clamp(2.9rem,7.2vw,7.6rem)] !leading-[0.9]" aria-label={s.title}>
@@ -119,9 +119,8 @@ export function Hero({ slides }: { slides: Slide[] }) {
         </AnimatePresence>
       </div>
 
-      {/* Alt şerit: prototip notu + slider kontrolleri */}
-      <div className="container-x absolute inset-x-0 bottom-0 z-10 flex h-16 items-center justify-between gap-4 border-t border-bone/10">
-        <p className="label text-[10px] text-silver md:text-[11px]">GÖRSELLERDEKİ KUTULAR PROTOTİPTİR · ÜRÜN HENÜZ SATIŞTA DEĞİL</p>
+      {/* Alt şerit: slider kontrolleri */}
+      <div className="container-x absolute inset-x-0 bottom-0 z-10 flex h-16 items-center justify-end gap-4 border-t border-bone/10">
         {multi && (
           <div className="flex items-center gap-1">
             <span className="label mr-3 hidden tabular-nums text-silver sm:inline">{String(i + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>

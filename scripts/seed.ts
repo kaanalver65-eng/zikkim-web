@@ -86,7 +86,7 @@ async function main() {
       title: 'BİR GÜN HEPİMİZ ZIKKIM İÇECEĞİZ.',
       subtitle: 'Dünyanın yeterince sıkıcı olduğunu düşünüyoruz.',
       primaryLabel: "ZIKKIM'I KEŞFET", primaryHref: '/icecekler',
-      secondaryLabel: "İLK ZIKKIM'A KATIL", secondaryHref: '/#ilk-22000',
+      secondaryLabel: 'İLK İÇENLERDEN OL', secondaryHref: '/#ilk-22000',
       mediaType: 'image', mediaUrl: '/media-static/hero/zk-hero-01-desktop.jpg', mobileMediaUrl: '/media-static/hero/zk-hero-01-mobile.jpg', sort: 0, active: true,
     });
     await db.insert(s.heroSlides).values({
