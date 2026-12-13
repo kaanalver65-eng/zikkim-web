@@ -53,9 +53,11 @@ export default async function Page({ params, searchParams }: P) {
             <h1 className="display mt-6 text-[clamp(3.4rem,7vw,7rem)]">{p.name}</h1>
             {p.tagline && <p className="mt-4 text-xl text-bone/80">{p.tagline}</p>}
             <div className="mt-8"><ProductBuy mode={s.mode} purchasable={purchasable}
-              product={{ id: p.id, slug: p.slug, name: p.name, image: p.images[0] ?? null, accent: p.accent, price: p.price }}
+              product={{ id: p.id, slug: p.slug, name: p.name, image: p.images[0] ?? null, accent: p.accent, price: p.price, kind: p.kind }}
               variants={p.variants.map((v) => ({ id: v.id, name: v.name, price: v.price, stock: v.stock, packSize: v.packSize }))} /></div>
             {p.description && <p className="mt-10 whitespace-pre-line leading-relaxed text-bone/75">{p.description}</p>}
+            {/* İçecek etiketi — giyim/aksesuarda gösterilmez */}
+            {p.kind === 'beverage' && (<>
             <dl className="mt-10 border-2 border-bone font-mono text-xs uppercase">
               <div className="border-b-2 border-bone px-4 py-2 font-display text-lg tracking-wider">ETİKET</div>
               {[
@@ -65,6 +67,7 @@ export default async function Page({ params, searchParams }: P) {
               ].map(([k, v]) => <div key={k} className="flex justify-between gap-4 border-b border-bone/20 px-4 py-2 last:border-0"><dt className="opacity-60">{k}</dt><dd className="text-right">{v}</dd></div>)}
             </dl>
             <p className="mt-3 text-[11px] text-bone/40">Besin değerleri ve zorunlu etiket bilgileri, nihai ürün ve mevzuat onayı sonrasında burada yayınlanacaktır.</p>
+            </>)}
           </div>
         </div>
       </section>

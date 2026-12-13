@@ -23,6 +23,21 @@ async function main() {
     const st = schema.settings;
     await db.update(st).set({ value: sql`jsonb_set(${st.value}, '{planned}', '300000'::jsonb)` })
       .where(and(eq(st.key, 'firstRun'), sql`${st.value}->>'planned' = '22000'`));
+    // 13.12.2026: ZIKKIM Tişört (Giyim) — vitrinde, satışa kapalı, fiyat belirlenmedi (varyant fiyatı 0 = belirlenmedi). Yoksa eklenir.
+    const exists = await db.select({ id: pr.id }).from(pr).where(eq(pr.slug, 'zikkim-tisort'));
+    if (!exists.length) {
+      const cat = await db.select({ id: schema.categories.id }).from(schema.categories)
+        .where(and(eq(schema.categories.slug, 'giyim'), eq(schema.categories.type, 'merch')));
+      const [tee] = await db.insert(pr).values({
+        slug: 'zikkim-tisort', name: 'ZIKKIM TİŞÖRT', kind: 'merch', status: 'showcase', isDemo: false, isPrototype: false,
+        categoryId: cat[0]?.id ?? null, tagline: 'Sokakta giyilir. Ofiste konuşulur.', price: null,
+        description: 'Siyah tişört, göğüste kemik rengi gotik ZIKKIM yazısı. Bedenler: S, M, L, XL, XXL. Fiyat ve satış tarihi lansmanda açıklanacak.',
+        images: ['/media-static/products/zikkim-tisort-siyah.webp'], accent: null, sort: 0,
+      }).returning();
+      await db.insert(schema.variants).values(['S', 'M', 'L', 'XL', 'XXL'].map((n, i) => ({
+        productId: tee.id, name: n, sku: `ZK-TEE-BLK-${n}`, price: 0, stock: 0, sort: i,
+      })));
+    }
   }
   await close();
   execSync('npx tsx scripts/seed.ts', { stdio: 'inherit' });

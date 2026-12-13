@@ -9,30 +9,31 @@ import { IconMinus, IconPlus } from '@/components/ui/icons';
 type V = { id: number; name: string; price: number; stock: number; packSize: number | null };
 
 export function ProductBuy({ product, variants, purchasable, mode }: {
-  product: { id: number; slug: string; name: string; image: string | null; accent: string | null; price: number | null };
+  product: { id: number; slug: string; name: string; image: string | null; accent: string | null; price: number | null; kind?: string };
   variants: V[]; purchasable: boolean; mode: 'prelaunch' | 'live';
 }) {
   const add = useCart((s) => s.add);
   const [vid, setVid] = useState(variants.find((v) => v.stock > 0)?.id ?? variants[0]?.id);
   const [qty, setQty] = useState(1);
   const v = variants.find((x) => x.id === vid);
-  const price = v?.price ?? product.price;
+  // 0 = fiyat henüz belirlenmedi (varyant fiyatı zorunlu alan olduğu için yer tutucu)
+  const price = (v?.price || null) ?? product.price;
 
   return (
     <div>
-      <p className="font-mono text-2xl">{price !== null && price !== undefined ? money(price) : 'Fiyat lansmanda açıklanacak'}</p>
+      <p className="font-mono text-2xl">{price ? money(price) : 'Fiyat lansmanda açıklanacak'}</p>
       {v?.packSize && price ? <p className="label mt-1 opacity-60">Kutu başı {money(Math.round(price / v.packSize))}</p> : null}
 
       {variants.length > 0 && (
         <fieldset className="mt-8">
-          <legend className="label mb-3 opacity-60">{variants.some((x) => x.packSize) ? 'PAKET' : 'SEÇENEK'}</legend>
+          <legend className="label mb-3 opacity-60">{variants.some((x) => x.packSize) ? 'PAKET' : product.kind === 'merch' ? 'BEDEN' : 'SEÇENEK'}</legend>
           <div className="grid grid-cols-3 gap-2">
             {variants.map((x) => (
               <button key={x.id} type="button" onClick={() => { setVid(x.id); setQty(1); }} disabled={purchasable && x.stock <= 0}
                 aria-pressed={vid === x.id}
                 className={`relative border-2 px-3 py-4 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${vid === x.id ? 'border-nazar bg-nazar text-paper' : 'border-bone/25 hover:border-bone'}`}>
                 <span className="block font-display text-xl uppercase">{x.name}</span>
-                <span className="mt-1 block font-mono text-[11px] opacity-80">{money(x.price)}</span>
+                {x.price > 0 && <span className="mt-1 block font-mono text-[11px] opacity-80">{money(x.price)}</span>}
                 {purchasable && x.stock <= 0 && <span className="label absolute -top-2 right-1 bg-ink px-1 text-[9px]">TÜKENDİ</span>}
               </button>
             ))}

@@ -22,7 +22,9 @@ export function ProductCard({ p, index = 0, tone = 'dark', editorial = false, ta
   const reduce = useReducedMotion();
   const add = useCart((s) => s.add);
   const purchasable = mode === 'live' && p.status === 'active';
-  const minPrice = p.variants.length ? Math.min(...p.variants.map((v) => v.price)) : p.price;
+  // 0 fiyatlı varyantlar 'henüz belirlenmedi' sayılır
+  const priced = p.variants.filter((v) => v.price > 0);
+  const minPrice = priced.length ? Math.min(...priced.map((v) => v.price)) : (p.price || null);
   const firstInStock = p.variants.find((v) => v.stock > 0);
   const img = p.images[0];
   const accent = resolveAccent(p.accent);
@@ -69,7 +71,7 @@ export function ProductCard({ p, index = 0, tone = 'dark', editorial = false, ta
       <div className={`flex flex-1 flex-col border-x border-b px-4 pb-4 pt-4 ${dark ? 'border-silver/15' : 'border-ink/20'}`}>
         {editorial ? (minPrice != null && <p className="font-mono text-[13px]">{p.variants.length > 1 ? `${money(minPrice)}'den` : money(minPrice)}</p>) : <div className="flex items-baseline justify-between gap-3">
           <p className={`label ${dark ? 'text-silver' : 'opacity-60'}`}>{[p.category?.name ?? (isBev ? 'İçecek' : 'Dükkan'), volume].filter(Boolean).join(' · ')}</p>
-          <p className="shrink-0 font-mono text-[13px]">{minPrice !== null && minPrice !== undefined ? (p.variants.length > 1 ? `${money(minPrice)}'den` : money(minPrice)) : 'FİYAT: YAKINDA'}</p>
+          <p className="shrink-0 font-mono text-[13px]">{minPrice !== null && minPrice !== undefined ? (priced.length > 1 ? `${money(minPrice)}'den` : money(minPrice)) : 'FİYAT: YAKINDA'}</p>
         </div>}
         <h3 className="mt-2 font-display text-[2rem] uppercase leading-[0.95]"><Link href={`/urun/${p.slug}`} className="transition-colors hover:text-accent">{p.name}</Link></h3>
         {(tagline ?? p.tagline) && <p className={`mt-2 text-sm ${dark ? 'text-silver' : 'opacity-70'}`}>{tagline ?? p.tagline}</p>}
