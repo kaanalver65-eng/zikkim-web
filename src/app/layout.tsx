@@ -18,12 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: isDefaultFav
       ? {
           icon: [
-            { url: '/brand/favicon.ico', sizes: 'any' },
-            { url: '/brand/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-            { url: '/brand/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-            { url: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
+            { url: '/brand/favicon.ico?v=2', sizes: 'any' },
+            { url: '/brand/favicon-32x32.png?v=2', sizes: '32x32', type: 'image/png' },
+            { url: '/brand/favicon-16x16.png?v=2', sizes: '16x16', type: 'image/png' },
+            { url: '/brand/icon-192.png?v=2', sizes: '192x192', type: 'image/png' },
           ],
-          apple: '/brand/apple-touch-icon.png',
+          apple: '/brand/apple-touch-icon.png?v=2',
         }
       : { icon: fav },
     openGraph: { type: 'website', locale: 'tr_TR', siteName: s.general.siteName, images: [s.seo.ogImage] },
