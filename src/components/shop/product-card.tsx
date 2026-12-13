@@ -16,7 +16,8 @@ export type CardProduct = {
 };
 
 /** Keskin köşeli, teknik kodlu ürün kartı. Satış durumu mevcut mod + ürün durumundan gelir. */
-export function ProductCard({ p, index = 0, tone = 'dark' }: { p: CardProduct; index?: number; tone?: 'dark' | 'light' }) {
+/** editorial: ana sayfa vitrini için sade görünüm (numara, kod, kategori/hacim ve 'fiyat yakında' gizli; gerçek fiyat varsa görünür). */
+export function ProductCard({ p, index = 0, tone = 'dark', editorial = false, tagline }: { p: CardProduct; index?: number; tone?: 'dark' | 'light'; editorial?: boolean; tagline?: string }) {
   const { mode } = useSite();
   const reduce = useReducedMotion();
   const add = useCart((s) => s.add);
@@ -39,7 +40,7 @@ export function ProductCard({ p, index = 0, tone = 'dark' }: { p: CardProduct; i
           style={{ background: `radial-gradient(55% 45% at 50% 62%, ${accent}66, transparent 70%)` }} />
         <GothicCorner className="absolute left-2 top-2 z-10 h-7 w-7 text-silver/40" />
         <GothicCorner className="absolute bottom-2 right-2 z-10 h-7 w-7 rotate-180 text-silver/40" />
-        <span className="label absolute left-10 top-4 z-10 text-silver">N° {String(index + 1).padStart(2, '0')}</span>
+        {!editorial && <span className="label absolute left-10 top-4 z-10 text-silver">N° {String(index + 1).padStart(2, '0')}</span>}
         {p.isPrototype && <span className="label absolute right-4 top-4 z-10 border border-bone/40 bg-ink/40 px-2 py-1 text-bone">PROTOTİP</span>}
         {img && !isBev ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -61,17 +62,17 @@ export function ProductCard({ p, index = 0, tone = 'dark' }: { p: CardProduct; i
             </div>
           </div>
         )}
-        <span className="label absolute bottom-4 left-4 z-10 text-silver/80">{productCode(p)}</span>
+        {!editorial && <span className="label absolute bottom-4 left-4 z-10 text-silver/80">{productCode(p)}</span>}
       </Link>
 
       {/* bilgi bloğu — tipografik hiyerarşi */}
       <div className={`flex flex-1 flex-col border-x border-b px-4 pb-4 pt-4 ${dark ? 'border-silver/15' : 'border-ink/20'}`}>
-        <div className="flex items-baseline justify-between gap-3">
+        {editorial ? (minPrice != null && <p className="font-mono text-[13px]">{p.variants.length > 1 ? `${money(minPrice)}'den` : money(minPrice)}</p>) : <div className="flex items-baseline justify-between gap-3">
           <p className={`label ${dark ? 'text-silver' : 'opacity-60'}`}>{[p.category?.name ?? (isBev ? 'İçecek' : 'Dükkan'), volume].filter(Boolean).join(' · ')}</p>
           <p className="shrink-0 font-mono text-[13px]">{minPrice !== null && minPrice !== undefined ? (p.variants.length > 1 ? `${money(minPrice)}'den` : money(minPrice)) : 'FİYAT: YAKINDA'}</p>
-        </div>
+        </div>}
         <h3 className="mt-2 font-display text-[2rem] uppercase leading-[0.95]"><Link href={`/urun/${p.slug}`} className="transition-colors hover:text-accent">{p.name}</Link></h3>
-        {p.tagline && <p className={`mt-2 text-sm ${dark ? 'text-silver' : 'opacity-70'}`}>{p.tagline}</p>}
+        {(tagline ?? p.tagline) && <p className={`mt-2 text-sm ${dark ? 'text-silver' : 'opacity-70'}`}>{tagline ?? p.tagline}</p>}
         <div className="mt-auto pt-5">
           {purchasable && firstInStock ? (
             <button className={`btn w-full ${dark ? 'btn-light' : 'btn-dark'}`} onClick={() => add({

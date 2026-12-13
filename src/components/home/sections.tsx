@@ -14,6 +14,9 @@ import { ConsentBoxes, Field, FormMessage, Honeypot, Select, Submit } from '@/co
 import { CITIES, VIDEO_CATEGORIES, CEMIYET_PERKS } from '@/lib/constants';
 import { DistributorForm } from '@/components/forms/distributor-form';
 
+/** Vitrindeki 'yakında' kartlarının başlıkları (sıra: 2. ve 3. kart) */
+const TEASER_TITLES: Record<number, string> = { 1: 'YETMEDİ.', 2: 'USLANMADIK.' };
+
 export function SectionTag({ n, children, className = '' }: { n?: string; children: React.ReactNode; className?: string }) {
   return (
     <p className={`label flex items-center gap-3 ${className}`}>
@@ -54,10 +57,10 @@ export function CollectionSection({ products }: { products: CardProduct[] }) {
       <div className="container-x mb-12 grid gap-8 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">
           <SectionTag className="mb-6 text-silver">İÇECEKLER</SectionTag>
-          <SplitHeading lines={['ZIKKIMINI', 'SEÇ.']} className="display text-[clamp(3.6rem,11vw,11rem)]" />
+          <SplitHeading lines={['BİR ZIKKIM', 'EKSİKTİ.']} className="display text-[clamp(3.6rem,11vw,11rem)]" />
         </div>
         <div className="flex items-end justify-between gap-6 md:col-span-4 md:flex-col md:items-end">
-          <p className="max-w-xs text-silver md:text-right">Şimdilik tek bir ZIKKIM var. Kategorisi lansmanda açıklanacak. Az olsun, bizim olsun.</p>
+          <p className="max-w-xs text-silver md:text-right">Normal bir içecek markası kurmadık. Daha kötüsünü yaptık.</p>
           <div className="hidden gap-2 md:flex">
             <button onClick={() => scrollBy(-1)} className="grid h-12 w-12 place-items-center border border-bone/25 transition-colors hover:border-bone hover:bg-bone hover:text-ink" aria-label="Önceki"><IconArrowLeft /></button>
             <button onClick={() => scrollBy(1)} className="grid h-12 w-12 place-items-center border border-bone/25 transition-colors hover:border-bone hover:bg-bone hover:text-ink" aria-label="Sonraki"><IconArrow /></button>
@@ -66,19 +69,16 @@ export function CollectionSection({ products }: { products: CardProduct[] }) {
       </div>
       <div ref={scroller} className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 sm:px-8 lg:px-12 [scroll-padding-left:1.25rem] sm:[scroll-padding-left:2rem] lg:[scroll-padding-left:3rem]">
         {products.map((p, i) => (
-          <div key={p.id} className="w-[84vw] shrink-0 snap-start xs:w-[80vw] sm:w-[46vw] lg:w-[31vw] 3xl:w-[26vw]"><ProductCard p={p} index={i} /></div>
+          <div key={p.id} className="w-[84vw] shrink-0 snap-start xs:w-[80vw] sm:w-[46vw] lg:w-[31vw] 3xl:w-[26vw]"><ProductCard p={p} index={i} editorial tagline={i === 0 ? 'İlk çıkan bu. İlk tükenen de bu olacak.' : undefined} /></div>
         ))}
         {Array.from({ length: teasers }).map((_, k) => (
           <div key={`t${k}`} className="w-[84vw] shrink-0 snap-start xs:w-[80vw] sm:w-[46vw] lg:w-[31vw] 3xl:w-[26vw]">
             <div className="frame-metal relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-coal/40">
-              <span className="label absolute left-4 top-4 text-silver">N° {String(products.length + k + 1).padStart(2, '0')}</span>
-              <span className="label absolute right-4 top-4 text-silver">ZK-500-···</span>
               <div className="w-[30%] opacity-[0.14] blur-[1px]"><Can label={null} /></div>
               <span className="gothic absolute text-[8rem] text-bone/10">?</span>
             </div>
             <div className="border-x border-b border-silver/15 px-4 py-4">
-              <p className="label text-silver">HENÜZ ÜRETİLMEDİ</p>
-              <p className="mt-1 font-display text-3xl uppercase leading-none text-bone/50">SIRADAKİ ZIKKIM</p>
+              <p className="font-display text-3xl uppercase leading-none text-bone/50">{TEASER_TITLES[products.length + k] ?? 'USLANMADIK.'}</p>
             </div>
           </div>
         ))}
