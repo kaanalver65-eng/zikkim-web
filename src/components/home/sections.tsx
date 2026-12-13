@@ -14,10 +14,10 @@ import { ConsentBoxes, Field, FormMessage, Honeypot, Select, Submit } from '@/co
 import { CITIES, VIDEO_CATEGORIES, CEMIYET_PERKS } from '@/lib/constants';
 import { DistributorForm } from '@/components/forms/distributor-form';
 
-export function SectionTag({ n, children, className = '' }: { n: string; children: React.ReactNode; className?: string }) {
+export function SectionTag({ n, children, className = '' }: { n?: string; children: React.ReactNode; className?: string }) {
   return (
     <p className={`label flex items-center gap-3 ${className}`}>
-      <span>N° {n}</span><span className="h-px w-8 bg-current opacity-40" />{children}
+      {n && <><span>N° {n}</span><span className="h-px w-8 bg-current opacity-40" /></>}{children}
     </p>
   );
 }
@@ -53,7 +53,7 @@ export function CollectionSection({ products }: { products: CardProduct[] }) {
     <section id="koleksiyon" className="relative bg-ink py-24 md:py-32">
       <div className="container-x mb-12 grid gap-8 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">
-          <SectionTag n="01" className="mb-6 text-silver">İÇECEKLER · 500 ML PLANI</SectionTag>
+          <SectionTag className="mb-6 text-silver">İÇECEKLER</SectionTag>
           <SplitHeading lines={['ZIKKIMINI', 'SEÇ.']} className="display text-[clamp(3.6rem,11vw,11rem)]" />
         </div>
         <div className="flex items-end justify-between gap-6 md:col-span-4 md:flex-col md:items-end">
