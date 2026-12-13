@@ -59,7 +59,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   mode: 'prelaunch',
   brand: { ...BRAND_COLORS },
   logo: { url: '/brand/zikkim-logo.svg', alt: 'ZIKKIM', isPlaceholder: true },
-  favicon: { url: '/brand/favicon.svg' },
+  favicon: { url: '/brand/favicon.ico' },
   general: {
     siteName: 'ZIKKIM',
     tagline: 'Bir gün hepimiz ZIKKIM içeceğiz.',

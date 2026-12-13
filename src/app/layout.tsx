@@ -8,11 +8,24 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
+  // Eski geçici SVG favicon kayıtlıysa yeni kafatası favicon setine geç.
+  const fav = s.favicon.url === '/brand/favicon.svg' ? '/brand/favicon.ico' : s.favicon.url;
+  const isDefaultFav = fav === '/brand/favicon.ico';
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: s.seo.defaultTitle, template: s.seo.titleTemplate },
     description: s.seo.description,
-    icons: { icon: s.favicon.url },
+    icons: isDefaultFav
+      ? {
+          icon: [
+            { url: '/brand/favicon.ico', sizes: 'any' },
+            { url: '/brand/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+            { url: '/brand/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+            { url: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
+          ],
+          apple: '/brand/apple-touch-icon.png',
+        }
+      : { icon: fav },
     openGraph: { type: 'website', locale: 'tr_TR', siteName: s.general.siteName, images: [s.seo.ogImage] },
     twitter: { card: 'summary_large_image' },
     alternates: { canonical: '/' },

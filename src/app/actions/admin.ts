@@ -186,7 +186,7 @@ export async function saveSettings(_: FormState, fd: FormData): Promise<FormStat
         const favUrl = await fileOrUrl(fd, 'faviconUrl');
         const reset = fd.get('reset') === 'on';
         await setSetting('logo', reset ? { url: '/brand/zikkim-logo.svg', alt: 'ZIKKIM', isPlaceholder: true } : { url: logoUrl || cur.logo.url, alt: g('alt') || 'ZIKKIM', isPlaceholder: logoUrl ? logoUrl === '/brand/zikkim-logo.svg' : cur.logo.isPlaceholder });
-        await setSetting('favicon', { url: reset ? '/brand/favicon.svg' : favUrl || cur.favicon.url });
+        await setSetting('favicon', { url: reset ? '/brand/favicon.ico' : favUrl || cur.favicon.url });
         break;
       }
       case 'social': await setSetting('social', { instagram: g('instagram'), tiktok: g('tiktok'), youtube: g('youtube'), x: g('x') }); break;
