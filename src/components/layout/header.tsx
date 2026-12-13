@@ -78,7 +78,7 @@ export function Header({ nav }: { nav: NavData }) {
 
             {/* Orta */}
             <Link href="/" aria-label="ZIKKIM ana sayfa" className="justify-self-center" onMouseEnter={() => open(null)}>
-              <Logo className="h-10 w-[118px] text-bone transition-opacity hover:opacity-80 sm:h-[46px] sm:w-[134px] lg:h-14 lg:w-[168px]" />
+              <Logo className="h-7 w-[118px] text-bone transition-opacity hover:opacity-80 sm:h-8 sm:w-[134px] lg:h-10 lg:w-[168px]" />
             </Link>
 
             {/* Sağ */}
@@ -237,7 +237,7 @@ function MobileMenu({ open, onClose, nav }: { open: boolean; onClose: () => void
           initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.5, ease }}>
           <div className="container-x flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-bone/10">
             <button onClick={onClose} className="-ml-2 p-2" aria-label="Menüyü kapat"><IconClose className="h-6 w-6" /></button>
-            <Logo className="h-10 w-[118px] text-bone" />
+            <Logo className="h-7 w-[118px] text-bone" />
             <Link href="/hesabim" className="-mr-2 p-2" aria-label="Hesabım"><IconUser /></Link>
           </div>
           <nav className="container-x flex-1 overflow-y-auto py-6">
