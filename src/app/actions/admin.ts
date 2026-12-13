@@ -203,7 +203,7 @@ export async function saveSettings(_: FormState, fd: FormData): Promise<FormStat
       }
       case 'firstRun': {
         const n = (k: string) => (g(k) === '' ? null : Math.max(0, Math.floor(Number(g(k)))));
-        await setSetting('firstRun', { planned: n('planned') ?? 22000, produced: n('produced'), remaining: n('remaining'), showCounts: fd.get('showCounts') === 'on' });
+        await setSetting('firstRun', { planned: n('planned') ?? 300000, produced: n('produced'), remaining: n('remaining'), showCounts: fd.get('showCounts') === 'on' });
         break;
       }
       case 'shipping': await setSetting('shipping', { flatRate: parseMoney(g('flatRate')) ?? 0, freeOver: parseMoney(g('freeOver')) ?? 0, carrierName: g('carrierName'), estimate: g('estimate') }); break;

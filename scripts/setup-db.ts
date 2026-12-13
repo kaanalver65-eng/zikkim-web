@@ -19,6 +19,10 @@ async function main() {
     const pr = schema.products;
     await db.update(pr).set({ images: ['/media-static/products/ilk-zikkim-kutu.webp'] })
       .where(and(eq(pr.slug, 'ilk-zikkim'), sql`jsonb_array_length(${pr.images}) = 0`));
+    // 13.12.2026: planlanan ilk üretim 22.000 → 300.000 (panelden farklı bir değer girildiyse dokunmaz)
+    const st = schema.settings;
+    await db.update(st).set({ value: sql`jsonb_set(${st.value}, '{planned}', '300000'::jsonb)` })
+      .where(and(eq(st.key, 'firstRun'), sql`${st.value}->>'planned' = '22000'`));
   }
   await close();
   execSync('npx tsx scripts/seed.ts', { stdio: 'inherit' });

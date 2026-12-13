@@ -90,23 +90,22 @@ export function CollectionSection({ products }: { products: CardProduct[] }) {
 }
 
 /* ---------- İlk 22.000 ---------- */
-export function FirstRunSection({ planned, produced, remaining, showCounts }: { planned: number; produced: number | null; remaining: number | null; showCounts: boolean }) {
+export function FirstRunSection({ planned }: { planned: number; produced?: number | null; remaining?: number | null; showCounts?: boolean }) {
   const [state, action] = useActionState(submitPreorder, null);
   const fmt = (n: number) => n.toLocaleString('tr-TR');
-  const real = showCounts && produced !== null && remaining !== null;
   return (
     <section id="ilk-22000" className="grain basalt relative overflow-hidden text-bone">
       <div className="container-x relative py-24 md:py-32">
         {/* üst künye */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-bone/15 pb-4">
-          <SectionTag n="02" className="text-silver">LANSMAN KAMPANYASI</SectionTag>
+          <SectionTag className="text-silver">LANSMAN KAMPANYASI</SectionTag>
           <p className="label text-silver">İLK ÜRETİM · PLAN · {fmt(planned)} KUTU</p>
         </div>
 
         {/* dev rakam */}
         <div className="relative">
           <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1] }}
-            className="display select-none text-[clamp(6rem,27vw,27rem)] !leading-[0.78] tracking-[-0.03em]" aria-label={`İlk ${fmt(planned)}`}>
+            className="display select-none text-[clamp(5rem,24vw,24rem)] !leading-[0.78] tracking-[-0.03em]" aria-label={`İlk ${fmt(planned)}`}>
             {fmt(planned)}
           </motion.p>
           <div aria-hidden className="pointer-events-none absolute -right-6 top-1/2 hidden w-[22%] -translate-y-1/2 text-nazar-soft opacity-[0.22] lg:block"><CiniMedallion /></div>
@@ -116,42 +115,21 @@ export function FirstRunSection({ planned, produced, remaining, showCounts }: { 
           <div className="lg:col-span-6">
             <SplitHeading lines={['HER ŞEY', "İLK ZIKKIM'LA", 'BAŞLAYACAK.']} className="display text-[clamp(2.8rem,6.4vw,6.5rem)]" />
             <p className="mt-8 max-w-md text-lg leading-snug">İlk üretim. İlk hikâye. İlk Zıkkımcılar. Ön talep bırakanlar satış açıldığında ilk haber alanlar olur.</p>
-            <dl className="mt-10 grid max-w-xl grid-cols-2 border-t border-bone/60">
-              <div className="border-r border-bone/15 py-5 pr-4">
-                <dt className="label text-silver">{real ? 'ÜRETİLEN' : 'PLANLANAN İLK ÜRETİM'}</dt>
-                <dd className="display mt-2 text-5xl md:text-6xl">{fmt(real ? produced! : planned)}</dd>
-              </div>
-              <div className="py-5 pl-5">
-                <dt className="label text-silver">KALAN</dt>
-                <dd className="display mt-2 text-5xl md:text-6xl">{real ? fmt(remaining!) : '—'}</dd>
-                {!real && <dd className="mt-1 text-xs text-silver">Üretim başlayınca gerçek stok burada görünür. Sahte sayaç sevmeyiz.</dd>}
-              </div>
-            </dl>
-            <ul className="label mt-8 space-y-2 text-silver">
-              <li>— Henüz üretim yapılmadı; görseller prototiptir</li>
-              <li>— Ön talep bağlayıcı değildir, ödeme alınmaz</li>
-            </ul>
           </div>
           <div className="lg:col-span-6 lg:pl-6">
             <div className="relative bg-bone p-6 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)] md:p-10">
               <GothicCorner className="absolute left-2 top-2 h-8 w-8 text-ink/40" />
               <GothicCorner className="absolute right-2 top-2 h-8 w-8 rotate-90 text-ink/40" />
-              <div className="flex items-start justify-between gap-4">
-                <p className="display text-4xl md:text-5xl">ÖN TALEP BIRAK</p>
-                <span className="label shrink-0 border border-nazar px-2 py-1 text-nazar">ÖDEME YOK</span>
-              </div>
-              <p className="mt-3 text-sm text-ink/75">Henüz ödeme alınmıyor. Bağlayıcılık yok. Satış açıldığında ilk haber verilenler listesine girersin.</p>
+              <p className="display text-4xl md:text-5xl">İLK İÇENLERDEN OL.</p>
+              <p className="mt-3 text-sm text-ink/75">ZIKKIM satışa çıktığında ilk haberi sen al. Ücret yok, satın alma zorunluluğu yok.</p>
               {state?.ok ? <FormMessage state={state} /> : (
                 <form action={action} className="mt-8 space-y-6">
                   <Honeypot />
                   <Field label="Ad soyad" name="name" required error={state?.errors?.name} autoComplete="name" />
                   <Field label="E-posta" name="email" type="email" required error={state?.errors?.email} autoComplete="email" />
-                  <div className="grid grid-cols-2 gap-5">
-                    <Select label="Şehir" name="city" options={CITIES} required error={state?.errors?.city} />
-                    <Field label="Kaç kutu?" name="quantity" type="number" min={1} max={240} defaultValue={6} />
-                  </div>
+                  <Select label="Şehir" name="city" options={CITIES} required error={state?.errors?.city} />
                   <ConsentBoxes errors={state?.errors} marketingLabel="ZIKKIM duyurularının e-posta ile gönderilmesi için" />
-                  <Submit className="btn btn-dark w-full">İLK İÇENLERDEN OL</Submit>
+                  <Submit className="btn btn-dark w-full">BEN DE VARIM.</Submit>
                   <FormMessage state={state} />
                 </form>
               )}
