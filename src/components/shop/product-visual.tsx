@@ -16,7 +16,12 @@ export function ProductVisual({ images, accent, name, kind, isPrototype }: { ima
         onMouseLeave={() => { mx.set(0); my.set(0); }}>
         <div className="absolute inset-0" style={{ background: `radial-gradient(50% 45% at 50% 55%, ${resolveAccent(accent)}77, transparent 70%)` }} />
         <div aria-hidden className="display pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center text-[22vw] text-bone/[0.05] lg:text-[14vw]">{name}</div>
-        {images.length ? (
+        {images.length && kind === 'beverage' ? (
+          <motion.div style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }} initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1] }} className="relative w-[30%] max-w-[220px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={images[i]} alt={name} className="h-auto w-full drop-shadow-[0_24px_32px_rgba(0,0,0,0.6)]" />
+          </motion.div>
+        ) : images.length ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={images[i]} alt={name} className="relative h-full w-full object-cover" />
         ) : kind === 'beverage' ? (
