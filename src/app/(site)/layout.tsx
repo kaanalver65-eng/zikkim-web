@@ -9,6 +9,7 @@ import { Footer } from '@/components/layout/footer';
 import { CartDrawer } from '@/components/layout/cart-drawer';
 import { ConsentManager } from '@/components/layout/consent';
 import { LoadingScreen } from '@/components/layout/loading-screen';
+import { LaunchPopup } from '@/components/layout/launch-popup';
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [s, user, bev, merch, cols] = await Promise.all([
@@ -34,6 +35,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Footer />
       <CartDrawer />
       <ConsentManager />
+      <LaunchPopup />
     </SiteProvider>
   );
 }

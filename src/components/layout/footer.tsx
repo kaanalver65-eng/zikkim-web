@@ -1,12 +1,13 @@
 'use client';
 import Link from 'next/link';
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { useSite } from '@/components/providers';
 import { Logo } from '@/components/ui/logo';
 import { EngravedRule, NazarEye } from '@/components/ui/ornaments';
 import { subscribeNewsletter } from '@/app/actions/forms';
 import { ConsentBoxes, FormMessage, Honeypot, Submit } from '@/components/forms/fields';
 import { OpenConsentButton } from './consent';
+import { markLaunchSubscribed } from './launch-popup';
 
 const cols: { title: string; links: [string, string][] }[] = [
   { title: 'MARKA', links: [['Hakkımızda', '/hakkimizda'], ['Manifesto', '/manifesto'], ['ZIKKIM TV', '/tv'], ['ZIKKIM Cemiyeti', '/cemiyet'], ['Kariyer', '/kariyer']] },
@@ -17,6 +18,7 @@ const cols: { title: string; links: [string, string][] }[] = [
 
 function FooterSubscribe() {
   const [state, action] = useActionState(subscribeNewsletter, null);
+  useEffect(() => { if (state?.ok) markLaunchSubscribed(); }, [state?.ok]);
   if (state?.ok) return <p className="sub text-lg text-accent">{state.message}</p>;
   return (
     <form action={action} className="space-y-4">
