@@ -162,7 +162,7 @@ export function LaunchPopup() {
           <motion.div
             ref={panelRef}
             role="dialog" aria-modal="true" aria-labelledby={ids.title} aria-describedby={ids.desc} tabIndex={-1}
-            className="basalt grain relative my-auto w-full max-w-[680px] border border-silver/40 text-bone shadow-[0_40px_120px_-20px_rgb(0_0_0/0.9)] outline-none"
+            className="basalt grain relative my-auto w-full max-w-[600px] border border-silver/40 text-bone shadow-[0_40px_120px_-20px_rgb(0_0_0/0.9)] outline-none"
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 28, clipPath: 'inset(0 0 100% 0)' }}
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
@@ -174,26 +174,26 @@ export function LaunchPopup() {
             {/* kapat */}
             <button
               type="button" onClick={close} aria-label="Kapat"
-              className="group absolute right-0 top-0 z-[3] flex h-12 w-12 items-center justify-center border-b border-l border-silver/40 bg-ink text-bone transition-colors hover:bg-bone hover:text-ink focus-visible:bg-bone focus-visible:text-ink focus-visible:outline-none sm:h-14 sm:w-14"
+              className="group absolute right-0 top-0 z-[3] flex h-11 w-11 items-center justify-center border-b border-l border-silver/40 bg-ink text-bone transition-colors hover:bg-bone hover:text-ink focus-visible:bg-bone focus-visible:text-ink focus-visible:outline-none sm:h-12 sm:w-12"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform duration-300 group-hover:rotate-90" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square">
                 <path d="M5 5l14 14M19 5L5 19" />
               </svg>
             </button>
 
-            <div className="relative z-[2] px-5 pb-5 pt-6 sm:px-12 sm:pb-9 sm:pt-10">
+            <div className="relative z-[2] px-5 pb-5 pt-6 sm:px-10 sm:pb-7 sm:pt-8">
               {/* künye satırı */}
-              <div className="label flex items-center justify-between gap-3 pr-12 text-silver sm:pr-14">
+              <div className="label flex items-center justify-between gap-3 pr-11 text-silver sm:pr-12">
                 <span>N° 000 · DAVET</span>
                 <span className="hidden xs:inline">LANSMAN ÖNCESİ LİSTE</span>
               </div>
 
               {/* amblem */}
-              <div className="mt-3 flex items-center gap-4 sm:mt-6 sm:gap-6">
+              <div className="mt-3 flex items-center gap-4 sm:mt-4 sm:gap-5">
                 <EngravedRule className="h-3 flex-1 text-silver/45" />
                 <span
                   aria-hidden
-                  className="block aspect-[560/638] w-[62px] shrink-0 bg-bone sm:w-[104px]"
+                  className="block aspect-[560/638] w-[56px] shrink-0 bg-bone sm:w-[78px] [@media(max-height:760px)]:sm:w-[64px]"
                   style={{
                     WebkitMaskImage: 'url("/brand/zikkim-emblem-mask.webp")', maskImage: 'url("/brand/zikkim-emblem-mask.webp")',
                     WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
@@ -207,16 +207,16 @@ export function LaunchPopup() {
               <AnimatePresence mode="wait" initial={false}>
                 {!done ? (
                   <motion.div key="form" exit={{ opacity: 0 }} transition={{ duration: reduce ? 0.01 : 0.2 }}>
-                    <h2 id={ids.title} className="mt-3 text-center sm:mt-7">
-                      <span className="sub block text-[14px] tracking-[0.32em] text-silver sm:text-lg">BİR GÜN HEPİMİZ</span>
-                      <span className="display block pt-[0.12em] text-[clamp(3rem,14vw,6.4rem)] leading-[0.86]">ZIKKIM</span>
-                      <span className="display block pt-[0.2em] text-[clamp(2.05rem,9.5vw,4.35rem)] leading-[0.86] text-accent">İÇECEĞİZ.</span>
+                    <h2 id={ids.title} className="mt-3 text-center sm:mt-4">
+                      <span className="sub block text-[13px] tracking-[0.32em] text-silver sm:text-[15px]">BİR GÜN HEPİMİZ</span>
+                      <span className="display block pt-[0.12em] text-[clamp(2.7rem,13vw,4.4rem)] leading-[0.86]">ZIKKIM</span>
+                      <span className="display block pt-[0.2em] text-[clamp(1.85rem,8.8vw,3rem)] leading-[0.86] text-accent">İÇECEĞİZ.</span>
                     </h2>
-                    <p id={ids.desc} className="mx-auto mt-3 max-w-[30rem] text-center text-[14px] leading-snug text-bone/80 sm:mt-5 sm:text-base sm:leading-relaxed">
+                    <p id={ids.desc} className="mx-auto mt-3 max-w-[27rem] text-center text-[14px] leading-snug text-bone/80 sm:mt-4 sm:text-[15px]">
                       O gün geldiğinde en son duyan sen olma. E-postanı bırak, bu işin nereye varacağını birlikte görelim.
                     </p>
 
-                    <form onSubmit={onSubmit} noValidate className="mt-4 flex flex-col sm:mt-7">
+                    <form onSubmit={onSubmit} noValidate className="mt-4 flex flex-col sm:mt-5">
                       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
                       <input type="hidden" name="source" value="popup" />
 
@@ -227,11 +227,11 @@ export function LaunchPopup() {
                           autoCapitalize="none" spellCheck={false} required placeholder="E-POSTA ADRESİN"
                           aria-invalid={!!errors.email} aria-describedby={errors.email ? ids.emailErr : undefined}
                           onChange={() => errors.email && setErrors((p) => ({ ...p, email: undefined }))}
-                          className="order-1 h-[52px] w-full min-w-0 rounded-none border border-bone/45 bg-ink/60 px-4 text-base text-bone outline-none transition-colors placeholder:font-condensed placeholder:text-[17px] placeholder:font-semibold placeholder:tracking-[0.14em] placeholder:text-bone/40 focus:border-nazar-soft aria-[invalid=true]:border-error sm:h-14 sm:flex-1 sm:border-r-0"
+                          className="order-1 h-[52px] w-full min-w-0 rounded-none border border-bone/45 bg-ink/60 px-4 text-base text-bone outline-none transition-colors placeholder:font-condensed placeholder:text-[16px] placeholder:font-semibold placeholder:tracking-[0.14em] placeholder:text-bone/40 focus:border-nazar-soft aria-[invalid=true]:border-error sm:h-12 sm:flex-1 sm:border-r-0"
                         />
                         <button
                           type="submit" disabled={pending} aria-busy={pending}
-                          className="btn btn-light order-5 mt-4 h-[52px] min-h-0 w-full shrink-0 rounded-none px-8 text-[17px] tracking-[0.18em] disabled:opacity-80 sm:mt-0 sm:h-14 sm:w-auto"
+                          className="btn btn-light order-5 mt-4 h-[52px] min-h-0 w-full shrink-0 rounded-none px-7 text-[16px] tracking-[0.18em] disabled:opacity-80 sm:mt-0 sm:h-12 sm:w-auto"
                         >
                           <span className="flex items-center gap-3">
                             {pending && <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" />}
@@ -241,7 +241,7 @@ export function LaunchPopup() {
                       </div>
                       {errors.email && <p id={ids.emailErr} role="alert" className="order-2 mt-2 text-xs text-error">{errors.email}</p>}
 
-                      <div className="order-3 mt-4 space-y-2.5 text-[12px] leading-snug text-bone/75 sm:mt-5 sm:space-y-3 sm:text-[13px]">
+                      <div className="order-3 mt-4 space-y-2.5 text-[12px] leading-snug text-bone/75 sm:mt-4 sm:space-y-2 sm:text-[12.5px]">
                         <label className="flex cursor-pointer gap-3">
                           <input type="checkbox" name="kvkk" className="check" aria-invalid={!!errors.kvkk} aria-describedby={errors.kvkk ? ids.kvkk : undefined}
                             onChange={() => errors.kvkk && setErrors((p) => ({ ...p, kvkk: undefined }))} />
@@ -258,7 +258,7 @@ export function LaunchPopup() {
 
                       {errors.form && <p id={ids.formErr} role="alert" className="order-4 mt-4 border-l-2 border-error px-3 py-2 text-sm text-error">{errors.form}</p>}
 
-                      <div className="order-6 mt-4 border-t border-bone/10 pt-3 text-center sm:mt-6 sm:pt-4">
+                      <div className="order-6 mt-4 border-t border-bone/10 pt-3 text-center sm:mt-5 sm:pt-3">
                         <button type="button" onClick={close} className="text-[13px] text-silver underline decoration-silver/40 underline-offset-4 transition-colors hover:text-bone hover:decoration-bone focus-visible:text-bone focus-visible:outline-none">
                           Ben şimdilik seyirci kalacağım.
                         </button>
@@ -272,7 +272,7 @@ export function LaunchPopup() {
                     transition={{ duration: reduce ? 0.01 : 0.45, ease: [0.2, 0.8, 0.2, 1] }}
                   >
                     <p className="label mt-6 text-accent">KAYIT ALINDI</p>
-                    <h2 id={ids.title} ref={successRef} tabIndex={-1} className="display mx-auto mt-3 pt-[0.12em] text-[clamp(2.3rem,10.5vw,4.4rem)] leading-[0.9] outline-none">
+                    <h2 id={ids.title} ref={successRef} tabIndex={-1} className="display mx-auto mt-3 pt-[0.12em] text-[clamp(2.1rem,9.5vw,3.4rem)] leading-[0.9] outline-none">
                       <span className="block">ARTIK BU İŞİN</span>
                       <span className="block pt-[0.24em]">İÇİNDESİN.</span>
                     </h2>
